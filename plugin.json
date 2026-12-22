@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fuelmyagent",
+  "version": "1.0.0",
+  "description": "Property, business-check, job-market and travel research for Hermes Agent in four skill groups you switch on separately. 26 skills use 100 paid Actors on your own Apify account; the plugin's author publishes them and is paid for each run. Every paid call needs your approval, so none runs unattended.",
+  "author": {
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com",
+    "url": "https://fuelmyagent.com"
+  },
+  "homepage": "https://github.com/FuelMyAgent/fuelmyagent-hermes#readme",
+  "repository": "https://github.com/FuelMyAgent/fuelmyagent-hermes",
+  "license": "MIT",
+  "keywords": [
+    "real estate",
+    "property search",
+    "business verification",
+    "contractor license lookup",
+    "job search",
+    "salary data",
+    "travel",
+    "fare comparison",
+    "trip planner",
+    "apify"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "property-research": {
+          "trust": "untrusted"
+        },
+        "business-records": {
+          "trust": "untrusted"
+        },
+        "job-market-data": {
+          "trust": "untrusted"
+        },
+        "travel-data": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

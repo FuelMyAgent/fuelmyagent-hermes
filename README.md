@@ -1,0 +1,258 @@
+# FuelMyAgent for Hermes Agent
+
+Property, business-check, job-market and travel research from chat, in four skill groups. Use one group or all four: each has its own server, its own Apify sign-in and its own on/off switch.
+
+**Read this before you install:**
+
+- **It costs money.** The 26 skills use 100 Actors (hosted tools) on [Apify](https://apify.com). Each run is billed to your own Apify account. The plugin itself is free.
+- **The author is paid.** All 100 Actors are published on Apify Store by this plugin's author (FuelMyAgent; the Store shows the publisher as Muhammad Afzal, user `muhammadafzal`), who is paid for every run.
+- **Every paid call needs your approval, so none runs unattended.** See [Approval and unattended runs](#approval-and-unattended-runs).
+- **Your request goes to Apify.** Nothing runs on your computer: the package is skills and server addresses, with no code, hooks or telemetry. See [Data and privacy](#data-and-privacy).
+
+## Skill groups
+
+| Group | Server | Covers | Skills | Actors | Price on Apify |
+|---|---|---|---|---|---|
+| **Property** | `property-research` | Homes and commercial listings for sale and to rent in 11 countries, sold prices, assessor and permit records, agent and broker contacts, neighborhood reports | `agent-broker-leads`, `neighborhood-report`, `property-records`, `property-search`, `real-estate-cost-estimate`, `sold-price-check` | 26 | USD 0.002 to 0.06 per row, USD 0.25 per Rightmove market report, plus up to USD 0.017 per run |
+| **Business checks** | `business-records` | Contractor and professional licenses, company registries and filings, UK sanctions screening, vendor due-diligence reports | `business-verification-cost-estimate`, `company-records-check`, `contractor-license-check`, `professional-license-check`, `sanctions-screening`, `vendor-due-diligence` | 37 | USD 0.0009 to 0.025 per record, USD 0.134 per Arizona ROC license, plus up to USD 0.026 per run |
+| **Jobs** | `job-market-data` | Open jobs on 13 job boards, company hiring checks, pay ranges and demand, saved job digests, edX courses | `company-hiring-check`, `job-alert-digest`, `job-market-cost-estimate`, `job-search`, `salary-research`, `skills-to-learn` | 17 | USD 0.001 to 0.031 per result, plus up to USD 0.006 per run |
+| **Travel** | `travel-data` | Train, bus and flight fares, cheapest day, hostels, restaurants, events, EV chargers, trip plans | `activity-finder`, `ev-charging-check`, `fare-compare`, `flexible-dates`, `restaurant-finder`, `stay-finder`, `travel-cost-estimate`, `trip-planner` | 20 | USD 0.001 to 0.0175 per result, plus up to USD 0.10 per run |
+
+Prices are Apify Store prices on the FREE tier as of 2026-12-17; paid Apify plans pay the same or less. [Prices and data notices by group](#prices-and-data-notices-by-group) lists every source.
+
+## Install
+
+Needs Hermes 1.0.2 or newer.
+
+```bash
+hermes plugins install fuelmyagent --no-enable
+```
+
+```bash
+hermes plugins enable fuelmyagent
+```
+
+## Choose your groups
+
+Sign in to the groups you want and switch off the others. A group you have not signed in to cannot run anything.
+
+| Group | Sign in | Switch off | Switch back on |
+|---|---|---|---|
+| Property | `hermes mcp login property-research` | `hermes mcp disable property-research` | `hermes mcp enable property-research` |
+| Business checks | `hermes mcp login business-records` | `hermes mcp disable business-records` | `hermes mcp enable business-records` |
+| Jobs | `hermes mcp login job-market-data` | `hermes mcp disable job-market-data` | `hermes mcp enable job-market-data` |
+| Travel | `hermes mcp login travel-data` | `hermes mcp disable travel-data` | `hermes mcp enable travel-data` |
+
+Run these in a terminal. Signing in opens Apify's consent page in your browser; a free Apify account works. If a package update changes a group's Actor list, sign in to that group again: newer Hermes versions tie a sign-in to the server's exact address. Start a new chat, or run `/reload mcp`, after a change. `hermes mcp list` shows which groups are on.
+
+Switching a server off removes that group's tools. Its skills stay in the skills list until you hide them too. To hide them, add their names under `skills.disabled` in `~/.hermes/config.yaml`. For example, to hide the Travel group:
+
+```yaml
+skills:
+  disabled:
+    - fuelmyagent:activity-finder
+    - fuelmyagent:ev-charging-check
+    - fuelmyagent:fare-compare
+    - fuelmyagent:flexible-dates
+    - fuelmyagent:restaurant-finder
+    - fuelmyagent:stay-finder
+    - fuelmyagent:travel-cost-estimate
+    - fuelmyagent:trip-planner
+```
+
+If you already installed one of the four separate FuelMyAgent plugins in Hermes, remove it first. They use the same server names, and Hermes loads only one server per name.
+
+## Approval and unattended runs
+
+You approve paid runs in two places:
+
+1. **In the chat.** Before the first paid run in a conversation, the skill names the Actor, says it is a paid Actor from this plugin's author, shows the estimated cost and waits for your yes. It asks again before anything estimated above USD 0.50.
+2. **In Hermes.** The package marks all four servers `untrusted`, so Hermes shows its own approval prompt for each call. This holds even if you add a server with the same name to your own config, unless that entry sets `trust: full`. Hermes also asks before the free calls that check a run or read its results (`get-actor-run`, `get-dataset-items`); answering **Session** or **Always** for those does not allow paid runs.
+
+**A call that needs approval cannot run unattended.** In a cron job, `hermes chat -q`, a gateway with no approver, or any other run where nobody can answer, Hermes refuses the call and nothing is charged. Do not schedule these skills. The job digest is re-run by asking for it in a live chat.
+
+Two choices of yours turn the Hermes prompt off, and then it no longer protects unattended runs:
+
+- Answering **Always** for a tool. Hermes stops asking for that tool, in later chats and in cron jobs. Answer **Once** or **Session** to keep the protection.
+- Switching approvals off (`/yolo`, `--yolo` or `approvals.mode: off`).
+
+The skills still tell the agent not to start a paid run when nobody is there to say yes, but that is an instruction to the agent, not a lock. For a hard limit, set a monthly usage limit in your Apify account's billing settings.
+
+## Data and privacy
+
+- Your request is sent to Apify's hosted MCP server (`mcp.apify.com`), which runs the Actor on your Apify account. What each group sends is listed below.
+- Results are stored in your Apify account's datasets for your plan's retention period. The plugin stores nothing itself and sends nothing to any other service. When you ask for a report or digest as a file, the agent writes it to your working folder.
+- You authorize Apify through OAuth. Hermes stores the sign-in, separately for each group; the plugin never sees it. `hermes mcp logout <server>` removes it.
+- The list of tools comes from Apify's server when Hermes connects, so it is not fixed by the version of this package.
+- FuelMyAgent is independent and not affiliated with Apify, Nous Research or the sites, registers and operators the Actors read.
+
+## Prices and data notices by group
+
+Each run costs its start fee plus the price of each row returned. A search that finds nothing normally charges only the start fee. To get an estimate without running anything, ask "what will this cost".
+
+### Property
+
+Server `property-research`, 26 Actors. Sent to Apify: places, filters, addresses or parcel IDs, agent search terms. From [real-estate-research](https://github.com/FuelMyAgent/real-estate-research) 1.0.1.
+
+| Source | Per row | Per run start | Example |
+|---|---|---|---|
+| Domain.com.au | USD 0.002 | USD 0.006 | 20 listings: about USD 0.05 |
+| PropertyPal | USD 0.002 | USD 0.006 | 20 listings: about USD 0.05 |
+| Crexi | USD 0.002 | USD 0.005 | 20 listings: about USD 0.05 |
+| Idealista | USD 0.002, or USD 0.003 with full details | none charged today | 50 listings: about USD 0.10 |
+| HM Land Registry | USD 0.002 | USD 0.006 | 100 sales: about USD 0.21 |
+| NYC rolling sales | USD 0.002 | USD 0.006 | 100 sales: about USD 0.21 |
+| US Census | USD 0.002 | USD 0.006 | 1 ZIP code: about USD 0.01 |
+| FBI crime statistics | USD 0.002 | USD 0.006 | 2 offenses × 3 years: about USD 0.02 |
+| OnTheMarket | USD 0.003 | USD 0.006 | 30 listings: about USD 0.10 |
+| Immowelt | USD 0.003 | USD 0.006 | 30 listings: about USD 0.10 |
+| Internet providers | USD 0.003 | USD 0.005 | 1 ZIP code: about USD 0.04 |
+| HAR.com | USD 0.004 | USD 0.005 | 20 listings: about USD 0.09 |
+| Rightmove | USD 0.005 per listing, sold price or agent; USD 0.25 per market report | USD 0.006 | 20 for sale + 20 sold: about USD 0.21 |
+| Compass | USD 0.0052 | USD 0.006 | 20 listings: about USD 0.11 |
+| Zameen.com | USD 0.005 | USD 0.005 | 25 listings: about USD 0.13 |
+| realestate.co.nz | USD 0.005 | USD 0.006 | 20 listings: about USD 0.11 |
+| Immobiliare.it | USD 0.005 | USD 0.007 | 25 listings: about USD 0.13 |
+| Realtor.com agents | USD 0.005 | USD 0.006 | 25 agents: about USD 0.13 |
+| Property Finder brokerages | USD 0.005 | USD 0.006 | 50 brokerages: about USD 0.26 |
+| Air quality | USD 0.005 | USD 0.006 | 1 station: about USD 0.01 |
+| Building permits | USD 0.005 | USD 0.005 | 20 permits: about USD 0.11 |
+| GreatSchools | USD 0.012 | USD 0.006 | 10 schools: about USD 0.13 |
+| New Jersey tax list | USD 0.02 | USD 0.005 | 10 parcels: about USD 0.21 |
+| Dubizzle | USD 0.036 per detailed listing | USD 0.017 | 20 listings: about USD 0.74 |
+| County assessor records | USD 0.049 | USD 0.005 | 5 parcels: about USD 0.25 |
+| Trulia | USD 0.06 | USD 0.01 | 20 properties: about USD 1.21 |
+
+Data notices:
+
+- Your request (place, filters, options) is sent to Apify's hosted MCP server (`mcp.apify.com`), which runs the Actor on your Apify account. The Actors read public listing pages, public registers and open-data portals.
+- Listing agents' names and phone numbers are business contacts published by the agents. Agent and broker lists are for business outreach under the marketing laws that apply to you (for example CAN-SPAM and the TCPA, PECR and GDPR); honour opt-outs.
+- Public records can name private owners. The skills show an owner only when you ask who owns the parcel you asked about, never search for a private person's property by name, and keep permit contact details off unless you ask for a contractor. Private sellers' contacts are never compiled into lists.
+- Neighborhood reports give the figures the sources publish. They do not rank or describe areas by the race, religion or national origin of their residents.
+- Sold-price summaries are not valuations or appraisals, and school ratings are one measure among many.
+
+### Business checks
+
+Server `business-records`, 37 Actors. Sent to Apify: license numbers, business or person names, company identifiers, websites. From [business-verification](https://github.com/FuelMyAgent/business-verification) 1.0.1.
+
+| Source | Actor | Per record | Per run start | Example |
+|---|---|---|---|---|
+| Arizona ROC | `az-roc-contractor-license-scraper` | USD 0.134 | USD 0.013 | 1 license: about USD 0.15 |
+| California CSLB | `cslb-california-scraper` | USD 0.025 | USD 0.006 | 1 license: about USD 0.03 |
+| Colorado DORA | `colorado-contractor-leads` | USD 0.01 | USD 0.005 | 1 license: about USD 0.02 |
+| Connecticut DCP | `connecticut-contractor-directory-leads-scraper` | USD 0.0009 | USD 0.005 | 3 credentials: about USD 0.01 |
+| Florida DBPR | `florida-dbpr-contractor-directory` | USD 0.009 | USD 0.005 | 1 license: about USD 0.01 |
+| Illinois roofing | `illinois-roofing-contractor-directory-leads-scraper` | USD 0.001 | USD 0.005 | 1 license: about USD 0.01 |
+| Louisiana LSLBC | `louisiana-contractor-license-lookup` | USD 0.006 | USD 0.005 | 1 license: about USD 0.01 |
+| Massachusetts CSL | `massachusetts-construction-license-lookup` | USD 0.01 | USD 0.006 | 1 license: about USD 0.02 |
+| Michigan LARA | `michigan-contractor-license-lookup` | USD 0.01 | USD 0.005 | 1 license: about USD 0.02 |
+| North Carolina NCLBGC | `nc-licensing-board-general-contractors-scraper` | USD 0.003 | USD 0.006 | 1 license: about USD 0.01 |
+| Nevada NSCB | `nevada-contractor-license-lookup` | USD 0.006 | USD 0.005 | 1 license: about USD 0.01 |
+| Oregon CCB | `oregon-ccb-contractor-directory-leads-scraper` | USD 0.002 | USD 0.005 | 1 license: about USD 0.01 |
+| Texas TDLR | `tdlr-texas-scraper` | USD 0.025 | USD 0.006 | 1 license: about USD 0.03 |
+| Tennessee | `tennessee-contractor-license-lookup` | USD 0.01 | USD 0.005 | 1 license: about USD 0.02 |
+| Virginia DPOR | `virginia-dpor-professional-license-scraper` | USD 0.006 | USD 0.006 | 1 license: about USD 0.01 |
+| Washington L&I | `washington-contractor-directory-leads-scraper` | USD 0.01 | USD 0.005 | 1 registration: about USD 0.02 |
+| California DCA | `california-dca-professional-license-scraper` | USD 0.002 | USD 0.006 | 5 matches: about USD 0.02 |
+| Illinois IDFPR | `illinois-license-scraper` | USD 0.003 | USD 0.026 | 3 matches: about USD 0.04 |
+| NASBA CPAverify | `nasba-cpa-directory-scraper` | USD 0.005 | USD 0.005 | 5 matches: about USD 0.03 |
+| FINRA BrokerCheck | `finra-brokercheck-scraper` | USD 0.005 | USD 0.006 | 1 CRD lookup: about USD 0.01 |
+| Child care | `daycare-license-lookup-scraper` | USD 0.002 | USD 0.005 | 10 providers: about USD 0.03 |
+| California cannabis | `california-cannabis-license-scraper` | USD 0.001 | USD 0.005 | 3 matches: about USD 0.01 |
+| FMCSA SAFER | `fmcsa-carrier-safety-scraper` | USD 0.004 | USD 0.005 | 1 USDOT number: about USD 0.01 |
+| HdL city licenses | `hdl-municipal-business-license-lookup` | USD 0.005 | USD 0.005 | 5 matches: about USD 0.03 |
+| Sunbiz | `sunbiz-florida-business-scraper` | USD 0.016 | USD 0.006 | 3 matches: about USD 0.06 |
+| New York DOS | `ny-business-entity-scraper` | USD 0.01 | USD 0.006 | 1 DOS ID: about USD 0.02 |
+| Colorado, Connecticut, Oregon registries | `co-ct-or-business-entity-registry` | USD 0.01 | USD 0.005 | 1 entity: about USD 0.02 |
+| SEC EDGAR | `sec-edgar-scraper` | USD 0.004 per filing | USD 0.005 | 10 filings: about USD 0.05 |
+| SEC Form D | `sec-form-d-scraper` | USD 0.01 per filing | USD 0.025 | 5 filings: about USD 0.08 |
+| ProPublica nonprofits | `guidestar-propublica-nonprofit-scraper` | USD 0.005 | USD 0.006 | 1 EIN: about USD 0.01 |
+| Poland KRS filings | `poland-krs-financial-statements-scraper` | USD 0.01 per filing | USD 0.006 | 3 filings: about USD 0.04 |
+| Poland insolvency and enforcement | `poland-krz-national-debtor-registry-scraper` | USD 0.01 per proceeding | USD 0.005 | no entries returned: likely USD 0.005 |
+| EU Impressum | `impressum-eu-legal-notice-extractor` | USD 0.003 per website | USD 0.006 | 1 website: about USD 0.01 |
+| Minnesota franchises | `minnesota-franchise-registrations-scraper` | USD 0.015 per document | none | 10 documents: about USD 0.15 |
+| Wisconsin franchises | `wisconsin-franchise-search-scraper` | USD 0.014 | USD 0.006 | 1 match: about USD 0.02 |
+| CourtListener | `courtlistener-rss-scraper` | USD 0.008 per item | USD 0.006 | 20 items: about USD 0.17 |
+| UK Sanctions List | `uk-hm-treasury-sanctions-scraper` | USD 0.002 per row | USD 0.006 | 1 name: USD 0.01 with no hits, up to about USD 0.11 |
+
+Data notices:
+
+- Your request (a license number, a business or person's name, an identifier, a website) is sent to Apify's hosted MCP server (`mcp.apify.com`), which runs the Actor on your Apify account. The Actors read public licensing boards, business registries, SEC and IRS data, open-data portals, company websites and the UK government's sanctions file.
+- License and registry records name people: qualifiers, officers, registered agents and individual licensees. The skills show a person's name and role only as the record you asked about shows them, give a street address only for a company's business address or to confirm a match, never compile a person's addresses, phones or history across sources, and never look up court records about a private person.
+- The plugin is not a consumer reporting agency and must not be used for employment, tenant, credit or insurance screening of individuals (see [Public records only](https://github.com/FuelMyAgent/business-verification#public-records-only-not-a-consumer-reporting-agency)).
+- Results are informational, not certified verifications, good-standing certificates or legal advice. A sanctions screen covers the UK list only.
+
+### Jobs
+
+Server `job-market-data`, 17 Actors. Sent to Apify: roles, places, company names or careers boards, skills. From [job-market-research](https://github.com/FuelMyAgent/job-market-research) 1.0.1.
+
+| Source | Actor | Per result | Per run start | Example |
+|---|---|---|---|---|
+| Dice | `dice-jobs-scraper` | USD 0.002 | USD 0.005 | 25 jobs: about USD 0.06 |
+| Glassdoor | `glassdoor-jobs-scraper` | USD 0.005 | USD 0.005 | 20 jobs: about USD 0.11 |
+| StepStone | `stepstone-jobs-scraper` | USD 0.02 | USD 0.006 | 25 jobs: about USD 0.51 |
+| Werk.nl | `werk-nl-job-scraper` | USD 0.0025 | USD 0.006 | 20 vacancies: about USD 0.06 |
+| InfoJobs | `infojobs-spain-jobs` | USD 0.0025 | USD 0.006 | 20 jobs: about USD 0.06 |
+| No Fluff Jobs | `nofluffjobs-scraper` | USD 0.0025 | USD 0.006 | 25 jobs: about USD 0.07 |
+| JustJoin.it | `justjoin-it-scraper` | USD 0.0025 | USD 0.006 | 30 jobs: about USD 0.08 |
+| Djinni | `djinni-co-jobs-scraper` | USD 0.0025 | USD 0.006 | 20 jobs: about USD 0.06 |
+| Naukri | `naukri-jobs-scraper` | USD 0.01 | USD 0.006 | 25 jobs: about USD 0.26 |
+| Wuzzuf | `wuzzuf-jobs-scraper` | USD 0.001 | USD 0.005 | 20 jobs: about USD 0.03 |
+| We Work Remotely | `we-work-remotely-jobs-scraper` | USD 0.0025 | USD 0.006 | 25 jobs: about USD 0.07 |
+| Jobspresso | `jobspresso-remote-jobs-scraper` | USD 0.02 | USD 0.005 | 15 jobs: about USD 0.31 |
+| Working Nomads | `working-nomads-scraper` | USD 0.0025 | USD 0.006 | 20 jobs: about USD 0.06 |
+| Greenhouse boards | `greenhouse-jobs-scraper` | USD 0.002 | USD 0.005 | 50 jobs: about USD 0.11 |
+| Ashby boards | `ashby-jobs-api` | USD 0.0015 | USD 0.005 | 50 jobs: about USD 0.08 |
+| Blind | `blind-by-guidepoint-scraper` | USD 0.031 per record | USD 0.005 | company figures: about USD 0.04; with 10 reviews about USD 0.35 |
+| edX | `edx-course-scraper` | USD 0.005 per course | USD 0.006 | 10 courses: about USD 0.06 |
+
+Data notices:
+
+- Your request (a role, a place, a company name or board, a skill) is sent to Apify's hosted MCP server (`mcp.apify.com`), which runs the Actor on your Apify account. The Actors read public job boards, public company careers boards on Greenhouse and Ashby, public Blind company pages and the public edX catalogue.
+- **People in the data.** Werk.nl returns a contact person's name, phone, email and address on many vacancies, and the Actor has no setting to turn them off: the skills drop those fields before showing or saving anything, though the Actor still writes them to the run's dataset in your Apify account. Blind returns employees' reviews and salary submissions with a masked author alias, employer, job title, location and level labels: the skills show only company-level averages, counts, short themes and aggregated pay, never authors or single submissions, and never request Blind's discussion posts (the author fields stay in the run's dataset in your Apify account). The plugin does not search for, track or list recruiters, hiring managers or employees, and is not a candidate screening or background-check tool.
+- **Pay figures.** Published ranges are what employers advertised; Glassdoor and StepStone may show their own estimates; Blind figures are self-reported. Answers say which is which, and none of them is a statement of what you will be offered.
+- **Fair use.** The skills do not filter or rank jobs by age, sex, race, religion, national origin, disability or any other protected characteristic.
+- Postings may be closed already; check the employer's page before applying. Postings, reviews and pay figures belong to the sites that publish them: use them for your own research.
+
+### Travel
+
+Server `travel-data`, 20 Actors. Sent to Apify: routes, dates, passenger counts, places, interests. From [travel-fare-finder](https://github.com/FuelMyAgent/travel-fare-finder) 1.0.1.
+
+| Source | Actor | Per result | Per run start | Example |
+|---|---|---|---|---|
+| Deutsche Bahn | `deutsche-bahn-train-tickets-connections-scraper` | USD 0.004 | USD 0.005 | 10 connections: about USD 0.05 |
+| SNCF | `sncf-train-ticket-connection-scraper` | USD 0.012 | USD 0.09 | 5 connections: about USD 0.15 |
+| Trenitalia | `trenitalia-train-ticket-connection-scraper` | USD 0.005 | USD 0.005 | 10 connections: about USD 0.06 |
+| Italo | `italo-scraper` | USD 0.004 per train and class | USD 0.049 | 10 fare rows: about USD 0.09 |
+| National Rail | `national-rail-train-ticket-connection-scraper` | USD 0.005 | USD 0.005 | 10 connections: about USD 0.06 |
+| SJ | `sj-train-tickets-connections-scraper` | USD 0.005 | USD 0.005 | 10 connections: about USD 0.06 |
+| FlixBus | `flixbus-route-price-scraper` | USD 0.0065 | USD 0.0005 | 10 trips: about USD 0.07 |
+| Greyhound, Megabus, Amtrak times | `us-intercity-rail-bus-scraper` | USD 0.003 | USD 0.10 | 20 trips: about USD 0.16 |
+| Google Flights | `google-flights-scraper-api` | USD 0.01 | USD 0.006 | 10 fares: about USD 0.11 |
+| Momondo | `momondo-flight-prices-scraper` | USD 0.01 | USD 0.008 | 10 deals: about USD 0.11 |
+| OurAirports | `ourairports-global-airport-database-scraper` | USD 0.002 | USD 0.006 | 5 airports: about USD 0.02 |
+| Hostelz | `hostelz-hostel-listings-scraper` | USD 0.0175 | USD 0.006 | 10 hostels: about USD 0.18 |
+| Tripadvisor | `tripadvisor-review-hospitality-leads` | USD 0.004 | USD 0.0145 | 10 listings: about USD 0.05 |
+| OpenTable | `opentable-scraper` | USD 0.01 (each review USD 0.003 more) | USD 0.00005 | 10 restaurants: about USD 0.10 |
+| Tabelog | `tabelog-japan-restaurant-scraper` | USD 0.01 | USD 0.006 | 10 restaurants: about USD 0.11 |
+| Eventbrite | `eventbrite-event-scraper` | USD 0.0028 | USD 0.006 | 20 events: about USD 0.06 |
+| Google event cards | `google-events` | USD 0.005 | USD 0.006 | 10 events: about USD 0.06 |
+| AllTrails | `alltrails-scraper` | USD 0.015 | USD 0.005 | 5 trails: about USD 0.08 |
+| Open Charge Map | `openchargemap-ev-station-scraper` | USD 0.001 | none | 20 stations: about USD 0.02 |
+| GDACS | `gdacs-disaster-alerts-scraper` | USD 0.01 | USD 0.006 | up to 5 alerts: at most about USD 0.06 |
+
+Data notices:
+
+- Your request (a route, dates, passenger counts, a place, an interest) is sent to Apify's hosted MCP server (`mcp.apify.com`), which runs the Actor on your Apify account. The Actors read public pages and APIs of the operators and sites in the price table above. No Actor signs in to an account, and the plugin never sends names, contact, passport or payment details anywhere.
+- **Prices are snapshots.** Every fare and price shows when it was fetched and is not a booking or a guarantee. Momondo rows are deals Momondo had already published, Hostelz prices are ranges without dates, and OpenTable, Tabelog and Eventbrite return no live availability.
+- **People in the data.** Tripadvisor returns the newest reviews with reviewer display names unless turned off, OpenTable reviews carry diner names, initials and locations, OpenTable profiles can name the chef, and Eventbrite returns organizer names. The skills turn Tripadvisor and OpenTable reviews off by default and Eventbrite organizers off always, and never show reviewer, organizer or staff names; when you ask what reviewers say, they summarize a few reviews without names. Fields an Actor returns still land in the run's dataset in your Apify account. The plugin does not look up or track people.
+- **Safety information.** GDACS alerts are what GDACS publishes; they are not official warnings, forecasts or travel advice. Open Charge Map is a crowd-sourced registry without live availability. Check official travel advice, local authorities and the charging network's own app.
+- Listings, fares, reviews and event details belong to the sites that publish them: use them for your own trip planning.
+
+## How this package is made
+
+The four groups are also separate plugins for other AI apps. This package is built from their release commits for Hermes only. `BUNDLE-MANIFEST.json` lists each source commit and a SHA-256 for every skill file, and marks the files that were edited. The edits replace slash commands, subagents, sign-in steps and scheduling advice that do not apply in Hermes, and add the approval section to each skill that can start a paid run.
+
+Questions and problems: https://github.com/FuelMyAgent/fuelmyagent-hermes/issues
+
+MIT licensed, see [LICENSE](LICENSE).
