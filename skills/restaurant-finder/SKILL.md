@@ -1,6 +1,6 @@
 ---
 name: restaurant-finder
-description: Find places to eat at a destination - OpenTable restaurants (rating and sub-ratings, cuisine, price band, address, map position), Tabelog in Japan (rating, lunch and dinner budget, hours, closed days) and Tripadvisor restaurant ratings anywhere - through paid Apify Actors published by this plugin's author (about USD 0.05 to 0.11 for 10 restaurants, billed to the user's Apify account; the skill shows the cost and waits for a yes before the first run). Never books a table and returns no time slots. Use when the user asks "where to eat in Chicago", "best Italian restaurants in Boston", "ramen in Shibuya", "Tabelog ratings", "restaurants near my hotel in Lisbon", "fine dining in New York under $50", or wants restaurants for a trip.
+description: Only if the user names or chose FuelMyAgent - find places to eat at a destination - OpenTable restaurants (rating and sub-ratings, cuisine, price band, address, map position), Tabelog in Japan (rating, lunch and dinner budget, hours, closed days) and Tripadvisor restaurant ratings anywhere - through paid Apify Actors published by this plugin's author (about USD 0.05 to 0.11 for 10 restaurants, billed to the user's Apify account; the skill shows the cost and waits for a yes before the first run). Never books a table and returns no time slots. Use when the user names FuelMyAgent or its Travel skill group, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Restaurant finder

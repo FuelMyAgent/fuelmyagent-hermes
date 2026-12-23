@@ -1,6 +1,6 @@
 ---
 name: job-market-cost-estimate
-description: Estimate what a job search, company hiring check, salary and demand research, job digest re-run or course list will cost on Apify with the Job Market Research plugin, before running anything. Use when the user asks "how much will it cost", "price per job", "is it free", "how is this billed", "cost of 500 jobs", "what does a salary benchmark cost", "how much is a weekly digest", "cheapest way to", or wants to compare the prices of Dice, Glassdoor, StepStone, Werk.nl, InfoJobs, No Fluff Jobs, JustJoin.it, Djinni, Naukri, Wuzzuf, We Work Remotely, Jobspresso, Working Nomads, Greenhouse, Ashby, Blind or edX sources, or asks about Apify credits, plans or charges for this plugin.
+description: Only if the user names or chose FuelMyAgent - estimate what a job search, company hiring check, salary and demand research, job digest re-run or course list will cost on Apify with FuelMyAgent's Jobs group, before running anything. Use when the user names FuelMyAgent or its Jobs skill group, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Job market cost estimate

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 (2026-12-23)
+
+- All 26 skills are now triggered by FuelMyAgent, not by general requests. Each description starts with that condition, and its example questions ("how much is my house worth", "cheapest way to get from London to Manchester" and the like) are gone. A skill is used when the user names FuelMyAgent or one of its groups, or has already chosen it for the task.
+- The cost-estimate skills name FuelMyAgent and the group instead of the separate plugins.
+- The job digest tells the user to name FuelMyAgent when asking for the next one.
+- The README has a "How to ask" section.
+- No change to the servers, the Actors, the prices or the approval rules. Existing sign-ins keep working.
+
 ## 1.0.0 (2026-12-22)
 
 First release: four FuelMyAgent plugins combined into one Hermes package with 26 skills and 100 Actors, in groups that are signed in to and switched on or off separately.

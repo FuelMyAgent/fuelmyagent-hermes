@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fuelmyagent",
-  "version": "1.0.0",
-  "description": "Property, business-check, job-market and travel research for Hermes Agent in four skill groups you switch on separately. 26 skills use 100 paid Actors on your own Apify account; the plugin's author publishes them and is paid for each run. Every paid call needs your approval, so none runs unattended.",
+  "version": "1.0.1",
+  "description": "Property, business-check, job-market and travel research for Hermes Agent in four skill groups you switch on separately. 26 skills use 100 paid Actors on your own Apify account; the plugin's author publishes them and is paid for each run. The skills are for requests that name FuelMyAgent or one of its groups. Every paid call needs your approval, so none runs unattended.",
   "author": {
     "name": "FuelMyAgent",
     "email": "info@fuelmyagent.com",

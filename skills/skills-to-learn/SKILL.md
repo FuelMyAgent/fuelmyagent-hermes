@@ -1,6 +1,6 @@
 ---
 name: skills-to-learn
-description: Turn the skills a target role asks for into a short list of edX courses to learn them - from the skills found in job postings (by the salary-research skill or given by the user) to edX courses per skill with provider, level, length and weekly effort - through a paid Apify Actor published by this plugin's author (about USD 0.06 for 10 courses on one skill, billed to the user's Apify account; the skill shows the cost and waits for a yes before the first run). Use when the user asks "what should I learn to become a data engineer", "courses for the skills these jobs want", "how do I close the skills gap for this role", "edX courses for machine learning", "learning plan for a career change into DevOps", or wants courses matched to the skills employers ask for.
+description: Only if the user names or chose FuelMyAgent - turn the skills a target role asks for into a short list of edX courses to learn them - from the skills found in job postings (by the salary-research skill or given by the user) to edX courses per skill with provider, level, length and weekly effort - through a paid Apify Actor published by this plugin's author (about USD 0.06 for 10 courses on one skill, billed to the user's Apify account; the skill shows the cost and waits for a yes before the first run). Use when the user names FuelMyAgent or its Jobs skill group, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Skills to learn

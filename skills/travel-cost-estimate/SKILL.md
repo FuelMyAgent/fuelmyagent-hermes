@@ -1,6 +1,6 @@
 ---
 name: travel-cost-estimate
-description: Estimate what a fare comparison, cheapest-day scan, stay, restaurant or events search, EV charging check, travel alert check or full trip plan will cost on Apify with the Travel Fare Finder plugin, before running anything. Use when the user asks "how much will it cost", "is it free", "how is this billed", "price per fare", "cost of a trip plan", "cheapest way to scan a week of dates", "what does SNCF cost", or wants to compare the prices of Deutsche Bahn, SNCF, Trenitalia, Italo, National Rail, SJ, FlixBus, US intercity, Google Flights, Momondo, OurAirports, Hostelz, Tripadvisor, OpenTable, Tabelog, Eventbrite, Google Events, AllTrails, Open Charge Map or GDACS sources, or asks about Apify credits, plans or charges for this plugin. This is about the Apify cost of the plugin's searches, not the price of a trip.
+description: Only if the user names or chose FuelMyAgent - estimate what a fare comparison, cheapest-day scan, stay, restaurant or events search, EV charging check, travel alert check or full trip plan will cost on Apify with FuelMyAgent's Travel group, before running anything. Use when the user names FuelMyAgent or its Travel skill group, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill. This is about the Apify cost of the plugin's searches, not the price of a trip.
 ---
 
 # Travel cost estimate

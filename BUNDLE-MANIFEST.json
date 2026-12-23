@@ -1,6 +1,6 @@
 {
   "name": "fuelmyagent",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "groups": [
     {
       "group": "property",
@@ -19,7 +19,7 @@
       "files": [
         {
           "path": "skills/agent-broker-leads/SKILL.md",
-          "sha256": "dfc98c95ca55fb231dd678b90d4a8c38bb2dd0fb4bc3715a0180f3119fc9fa97",
+          "sha256": "e4db87605045df381bca14ba1f647c653757749c1608b1190b0e953de2754e60",
           "edited": true,
           "source_sha256": "55200f4f8f4213f59d5c95679aa5c17f153b93ef0b51d3ad3852e7da7334efba"
         },
@@ -29,7 +29,7 @@
         },
         {
           "path": "skills/neighborhood-report/SKILL.md",
-          "sha256": "98712bf47972782bbfbaa45aad1e606fea365aa7131e2ad6aa1363236ac49cd3",
+          "sha256": "aa8f1d77c08a19699915c2a951d9120a30ed9d88707f5ce3a64164eff9a2b651",
           "edited": true,
           "source_sha256": "531aeaaac4af55f417d452fd79c0f85e6ff33fb1509d898e43f3f2445797477b"
         },
@@ -39,7 +39,7 @@
         },
         {
           "path": "skills/property-records/SKILL.md",
-          "sha256": "6a607b5f282cb73ccaa41deb34d7b7b2e03f33545810722f4f1fde4689c60137",
+          "sha256": "ceea1b0fb5b75a6755eb62686491d6295a8127f17a4349439a21b591839f9de7",
           "edited": true,
           "source_sha256": "0fac5d0e36e839cf2175e7c01217efdc7ba9e8fbe9f008a355923af3679c6b07"
         },
@@ -49,7 +49,7 @@
         },
         {
           "path": "skills/property-search/SKILL.md",
-          "sha256": "4f6e0a2bb03a26cec70f1e011532e9fb75b92bd12eb926ae62cbeee5ae4d53f4",
+          "sha256": "1ee8d4eea69def2d480446d8e9bf6702bcabe389a769208ab9156ca552fe9b99",
           "edited": true,
           "source_sha256": "f2e57a9f6f9edcdda553af29e374c6ec7ee4c0b6b7775e53ddc9aa570d8b09ec"
         },
@@ -71,11 +71,13 @@
         },
         {
           "path": "skills/real-estate-cost-estimate/SKILL.md",
-          "sha256": "312bfe4db880e7484b5c839592fc0edf15b074ba9f2e7fcdaa259a456d11c0b1"
+          "sha256": "9ca87f077ead7104568e930c5926ed25f31c046db7bea6f198cd6abc52ec00a8",
+          "edited": true,
+          "source_sha256": "312bfe4db880e7484b5c839592fc0edf15b074ba9f2e7fcdaa259a456d11c0b1"
         },
         {
           "path": "skills/sold-price-check/SKILL.md",
-          "sha256": "84217225e92d5ec5be6fe9d8bb5680b2c1d84fa35c14cc1f66e6a9269ecdfe32",
+          "sha256": "e2e01c7e6c5cbe37c5468ff6670e5c5b23bbdf1452f47f7334ab758df3922940",
           "edited": true,
           "source_sha256": "4c7a1fa68d7cdc72cec2a155d6353867959552b005cd6e19f27190a06d7a9c65"
         },
@@ -102,11 +104,13 @@
       "files": [
         {
           "path": "skills/business-verification-cost-estimate/SKILL.md",
-          "sha256": "87c408b3c719c4645e84d6ab711a4bea3ca1cda60016245514c994d798a5adab"
+          "sha256": "1007d3ad050e27392dda3b6f057bfaf70b2a7cd37765316d4fd8aa53dce83511",
+          "edited": true,
+          "source_sha256": "87c408b3c719c4645e84d6ab711a4bea3ca1cda60016245514c994d798a5adab"
         },
         {
           "path": "skills/company-records-check/SKILL.md",
-          "sha256": "9528ea12084fc2a415f7790208ac474a1b9fa1eb59fed385b5d557f7197ae866",
+          "sha256": "13d23d5b36af8fa3230368263c390c938003e008c8671f10ba0678facf86021c",
           "edited": true,
           "source_sha256": "09fa595970a1d624eab2ca4b4444b9ebdf7a4554e0634dd0b713b8366c87738b"
         },
@@ -116,7 +120,7 @@
         },
         {
           "path": "skills/contractor-license-check/SKILL.md",
-          "sha256": "ccc66ad0e7cef6f02e6b8a661434640933c24f57e45d9148893419ebb377800e",
+          "sha256": "bdd6f0037a222c391bc4103e72a50bee55ae5100231e893a52d8162f4f590bb2",
           "edited": true,
           "source_sha256": "1f4a2da5f083516655bfc8f61a0370d7e44409eb452442c11b487f1e51db3611"
         },
@@ -126,7 +130,7 @@
         },
         {
           "path": "skills/professional-license-check/SKILL.md",
-          "sha256": "89182162da561b1f45bd99f3c0e332729537892c4c54e4d29889371c336af449",
+          "sha256": "b734a360c508bd54b3831fb5e49698fdeac2b1df4b976b6f122d243ced4bfb50",
           "edited": true,
           "source_sha256": "74f2f5e8bbf6a1b11b36541f5f61e59fdb2a20fd3a4db4a678f0c0599b004263"
         },
@@ -136,7 +140,7 @@
         },
         {
           "path": "skills/sanctions-screening/SKILL.md",
-          "sha256": "c1aa0d536e6b7b0550faa9fb431337362e066ebab51312ea3a47efe0ec549339",
+          "sha256": "30486b06823d6304e9b085034f16920fae7a39906a8f9c9efe102e3b1bc4135f",
           "edited": true,
           "source_sha256": "893e89e0a38e5271c60b010043270c4ddbc461fa4e2cf1e73d2d35e233a5154c"
         },
@@ -146,7 +150,7 @@
         },
         {
           "path": "skills/vendor-due-diligence/SKILL.md",
-          "sha256": "193d6286a1a5315a07fac415ac191ffb5863df6a3fc9c9d80d68a741a927f512",
+          "sha256": "18f792111ad1117920d9582cbeb0397d20da42e3629464bf9c9b01db6d894876",
           "edited": true,
           "source_sha256": "f7b42111528e53cbad60ebc500a44184396b0acc0f4f74e6073524f4c936bea2"
         },
@@ -187,7 +191,7 @@
       "files": [
         {
           "path": "skills/company-hiring-check/SKILL.md",
-          "sha256": "6aef68f0413cd7ad157aa55c465786a9abcd8de2d73fcac0acbf6b26c4fa7900",
+          "sha256": "acf7b94157ca28f1ac7b2eb921186d8c0f963f79e75fd445cd84bcb7ec72b912",
           "edited": true,
           "source_sha256": "872d2fcfabe300fa96ac3e2fb9e5e5aaa93f0d3108261d8de8b97cdb4b151640"
         },
@@ -197,7 +201,7 @@
         },
         {
           "path": "skills/job-alert-digest/SKILL.md",
-          "sha256": "5db750078e8fd37f23a7e0da58d3c40b3ee153e8b1d1bba1a207ebbec2fb9650",
+          "sha256": "e7809a74b4d8f7a405bb7837e121c05e79cfbf841e174999d63263ea1c433a33",
           "edited": true,
           "source_sha256": "376c5a3c9672b821c8deac341e0767c43c0a8243d2a6ae0e5e3d83f064ff2df2"
         },
@@ -207,11 +211,13 @@
         },
         {
           "path": "skills/job-market-cost-estimate/SKILL.md",
-          "sha256": "8fa164602aa4227022ad4e98b3b190497f721f5ab00c25a481c9fc7a33ec4edf"
+          "sha256": "3e6176e5b4fa3989e1fa5ad19be1110e5ba3a3b0c9809ab7d58e812097b0c558",
+          "edited": true,
+          "source_sha256": "8fa164602aa4227022ad4e98b3b190497f721f5ab00c25a481c9fc7a33ec4edf"
         },
         {
           "path": "skills/job-search/SKILL.md",
-          "sha256": "166b21e7fd1e2302ff71ee86d2e3bf89c608ea7151367495d0a2cc4ee32a7357",
+          "sha256": "754ed3e8eebc0f1661d8b26a09d042f11c9c6f4cf752c5cfaed54c413a7457be",
           "edited": true,
           "source_sha256": "bd1c192b3739d505e1346bdc2ee1b7096c54b7aea747537242f684b16cde2425"
         },
@@ -237,7 +243,7 @@
         },
         {
           "path": "skills/salary-research/SKILL.md",
-          "sha256": "d8e159136887ccde80cf15905958d3c81b6a42324acf37dc5bd2987e4a6dd0ca",
+          "sha256": "b9295281f1dc126619caec7f6076b795c1f0e7e8756d9db57f8ad5cfbbc82e29",
           "edited": true,
           "source_sha256": "cb427e23728b0ca6f2391cc77b3068cd623da17479a0b8c22633878c3742d257"
         },
@@ -247,7 +253,7 @@
         },
         {
           "path": "skills/skills-to-learn/SKILL.md",
-          "sha256": "ff2a1ef10fcdb938dcb14d8bc6fdbbe78079a201836d95acf88bd894d8821f45",
+          "sha256": "ffe312dabb460196549c2ddb34ef731b7ec6fe9eff17a206b4562e3ec8903f24",
           "edited": true,
           "source_sha256": "37b79c94f343accc05d97b5de0281b16dd34d2d92ef73a8cf0003f6b75a50f06"
         },
@@ -276,7 +282,7 @@
       "files": [
         {
           "path": "skills/activity-finder/SKILL.md",
-          "sha256": "a231e3eb768b42f3aa2e51a4f0f5ae0fc9b87b6649b95dcbdeabbbb7850ec610",
+          "sha256": "e117544a849177d4dfa8fffd388941e722e0bd80622a830c00d3e3b334dc56f9",
           "edited": true,
           "source_sha256": "0b1eaf64090b11074d82e96127744211c30fce484b23d64fa102da2bdd40fe80"
         },
@@ -286,7 +292,7 @@
         },
         {
           "path": "skills/ev-charging-check/SKILL.md",
-          "sha256": "dfd8b9b026032a4f8a634e838fd1db980dd6950b367f2e6de2d9620ecf576502",
+          "sha256": "3e42ab682ac18fb13165c2d24f0d4cc77a7563e46b12447bb16a9770e13ad895",
           "edited": true,
           "source_sha256": "abdcdc5730760d80888ea912540fc125e94ee055c7cc14479ccb672f012b76d6"
         },
@@ -296,7 +302,7 @@
         },
         {
           "path": "skills/fare-compare/SKILL.md",
-          "sha256": "544811e6cc897815998eedb6b51ebabd46173c88aab538734e1da214443a3fd7",
+          "sha256": "f4f2cc1dd3f40ff4f3511726b8889c49b58fd37000bc0a094ae0b7fcb45c1c7e",
           "edited": true,
           "source_sha256": "d2eb35aa02bc774445370644c27f6b6f1c625ac158d959e350c28a0163764b3c"
         },
@@ -322,13 +328,13 @@
         },
         {
           "path": "skills/flexible-dates/SKILL.md",
-          "sha256": "62a19a2fb380a533c4e1cff4a241268f00af44095c994476c741e7f0c668245b",
+          "sha256": "62308f9b058e27b396caab3b9a08c5e89a98e4fa1de42dac658b5b7de460c365",
           "edited": true,
           "source_sha256": "219610b5bce32ba32b7c8ac7e405734ba97a0d3945f5dac0e368aacea28b3033"
         },
         {
           "path": "skills/restaurant-finder/SKILL.md",
-          "sha256": "3fb3c62fab772b46a42cb23851cabd8e7ddf7f091170571ecb46c9e9e7c9b972",
+          "sha256": "409d9309d351841c6fe8527727ef8cabb314735e527b6f373195df2d0acaba7a",
           "edited": true,
           "source_sha256": "3659240b6c25d0c9632dba120ce9146540a617a42da88d9ffec25e0b1e40a7ef"
         },
@@ -338,7 +344,7 @@
         },
         {
           "path": "skills/stay-finder/SKILL.md",
-          "sha256": "5ca6a0a258cd7f6838839e287046cd96ce620bd3f2b8f03eebd1a5e7d5c5eb88",
+          "sha256": "b51dbcec6b7005e73bd29f7f370ee3201670e03bcad758694e6444f90db3484a",
           "edited": true,
           "source_sha256": "98c4a07d655ed1c4426e8e16c55a07c2dcbda1cf9f7705f11f55b2cb66501c61"
         },
@@ -348,11 +354,13 @@
         },
         {
           "path": "skills/travel-cost-estimate/SKILL.md",
-          "sha256": "0a01e745d5d8060ec431744f9630aa970340207e50bf1d7cf20fa4c60c496602"
+          "sha256": "548ecedcff82e00a187971b70541427af33b1d18cf1192bf6788f8c879869607",
+          "edited": true,
+          "source_sha256": "0a01e745d5d8060ec431744f9630aa970340207e50bf1d7cf20fa4c60c496602"
         },
         {
           "path": "skills/trip-planner/SKILL.md",
-          "sha256": "97a0f86ad6bf7ada17981c9a4912e44a4b58d2cf11d7c3e5bf5d7a0050c29f57",
+          "sha256": "21558324aee2286229884cba0cdc31afd777b28e6657636e6f3bf855effc36e8",
           "edited": true,
           "source_sha256": "b590aa5550ef401cbeabc2a87cd5cf6a92b953032bddc294044fd42358c77ab9"
         },

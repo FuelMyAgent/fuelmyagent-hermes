@@ -1,6 +1,6 @@
 ---
 name: business-verification-cost-estimate
-description: Estimate what a contractor license check, professional license lookup, company records check, sanctions screen or full vendor check will cost on Apify with the Business Verification plugin, before running anything. Use when the user asks "how much will it cost", "price per lookup", "is it free", "how is this billed", "cost to check 50 vendors", "what does a vendor check cost", "cheapest way to verify", or wants to compare the prices of the state contractor boards (Arizona ROC, CSLB, Florida DBPR, Texas TDLR, Washington L&I and others), NASBA, FINRA BrokerCheck, California DCA, Illinois IDFPR, Virginia DPOR, FMCSA, child care, cannabis, HdL city license, Sunbiz, New York DOS, Colorado-Connecticut-Oregon registry, SEC EDGAR, Form D, ProPublica nonprofit, Polish KRS and KRZ, Impressum, franchise, CourtListener or UK sanctions sources, or asks about Apify credits, plans or charges for this plugin.
+description: Only if the user names or chose FuelMyAgent - estimate what a contractor license check, professional license lookup, company records check, sanctions screen or full vendor check will cost on Apify with FuelMyAgent's Business checks group, before running anything. Use when the user names FuelMyAgent or its Business checks skill group, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Business verification cost estimate

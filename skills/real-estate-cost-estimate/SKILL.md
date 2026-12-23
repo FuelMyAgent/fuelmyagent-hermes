@@ -1,6 +1,6 @@
 ---
 name: real-estate-cost-estimate
-description: Estimate what a property search, sold-price check, records lookup, neighborhood report or agent list will cost on Apify with the Real Estate Research plugin, before running anything. Use when the user asks "how much will it cost", "price per listing", "is it free", "how is this billed", "cheapest way to get", "cost of 500 listings", "what does a neighborhood report cost", or wants to compare the prices of the Compass, HAR, Trulia, Rightmove, OnTheMarket, Land Registry, PropertyPal, Idealista, Immobiliare.it, Immowelt, Domain, realestate.co.nz, Dubizzle, Zameen, Crexi, NYC sales, New Jersey tax list, county records, building permit, Realtor.com agent, Property Finder broker, FBI crime, GreatSchools, air quality, internet provider or Census sources, or asks about Apify credits, plans or charges for this plugin.
+description: Only if the user names or chose FuelMyAgent - estimate what a property search, sold-price check, records lookup, neighborhood report or agent list will cost on Apify with FuelMyAgent's Property group, before running anything. Use when the user names FuelMyAgent or its Property skill group, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Real estate research cost estimate

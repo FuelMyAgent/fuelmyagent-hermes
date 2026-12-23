@@ -6,6 +6,7 @@ Property, business-check, job-market and travel research from chat, in four skil
 
 - **It costs money.** The 26 skills use 100 Actors (hosted tools) on [Apify](https://apify.com). Each run is billed to your own Apify account. The plugin itself is free.
 - **The author is paid.** All 100 Actors are published on Apify Store by this plugin's author (FuelMyAgent; the Store shows the publisher as Muhammad Afzal, user `muhammadafzal`), who is paid for every run.
+- **You choose when it is used.** The skills are for requests that name FuelMyAgent or one of its groups, not for general questions. See [How to ask](#how-to-ask).
 - **Every paid call needs your approval, so none runs unattended.** See [Approval and unattended runs](#approval-and-unattended-runs).
 - **Your request goes to Apify.** Nothing runs on your computer: the package is skills and server addresses, with no code, hooks or telemetry. See [Data and privacy](#data-and-privacy).
 
@@ -62,6 +63,16 @@ skills:
 
 If you already installed one of the four separate FuelMyAgent plugins in Hermes, remove it first. They use the same server names, and Hermes loads only one server per name.
 
+## How to ask
+
+Name FuelMyAgent, or one of its groups, in your request:
+
+- "Use FuelMyAgent to check sold prices in M20 2."
+- "Use FuelMyAgent's Travel group to compare fares from London to Manchester next Friday."
+- "What would FuelMyAgent charge for 100 job listings?"
+
+Once you have chosen it for a task, you do not need to repeat the name for the next step of that task. A general question such as "how much is my house worth" is not a reason to use these skills, and each skill's description tells the agent so. That is an instruction to the agent, not a lock; the approvals below still apply to every paid run.
+
 ## Approval and unattended runs
 
 You approve paid runs in two places:
@@ -88,7 +99,7 @@ The skills still tell the agent not to start a paid run when nobody is there to 
 
 ## Prices and data notices by group
 
-Each run costs its start fee plus the price of each row returned. A search that finds nothing normally charges only the start fee. To get an estimate without running anything, ask "what will this cost".
+Each run costs its start fee plus the price of each row returned. A search that finds nothing normally charges only the start fee. To get an estimate without running anything, ask "what will this cost with FuelMyAgent".
 
 ### Property
 
@@ -251,7 +262,7 @@ Data notices:
 
 ## How this package is made
 
-The four groups are also separate plugins for other AI apps. This package is built from their release commits for Hermes only. `BUNDLE-MANIFEST.json` lists each source commit and a SHA-256 for every skill file, and marks the files that were edited. The edits replace slash commands, subagents, sign-in steps and scheduling advice that do not apply in Hermes, and add the approval section to each skill that can start a paid run.
+The four groups are also separate plugins for other AI apps. This package is built from their release commits for Hermes only. `BUNDLE-MANIFEST.json` lists each source commit and a SHA-256 for every skill file, and marks the files that were edited. The edits limit each skill's description to requests that name FuelMyAgent or a task it was already chosen for, replace slash commands, subagents, sign-in steps and scheduling advice that do not apply in Hermes, and add the approval section to each skill that can start a paid run.
 
 Questions and problems: https://github.com/FuelMyAgent/fuelmyagent-hermes/issues
 

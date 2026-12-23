@@ -1,6 +1,6 @@
 ---
 name: job-alert-digest
-description: Save a job search and re-run it later to see only the jobs that are new since last time - across the job boards and company careers boards this plugin covers (Dice, Glassdoor, StepStone, Werk.nl, InfoJobs, No Fluff Jobs, JustJoin.it, Djinni, Naukri, Wuzzuf, We Work Remotely, Jobspresso, Working Nomads, Greenhouse and Ashby boards) - with pay changes and, for company boards, roles that were taken down, through paid Apify Actors published by this plugin's author (about USD 0.10 to 0.15 per re-run of a two-board search, billed to the user's Apify account; the skill shows the cost and waits for a yes before the first run). Use when the user asks "job alert", "notify me of new jobs", "what's new since last week", "save this search", "run my job digest", "weekly digest of remote Python jobs", "track new openings at these companies", "new roles at Stripe since Monday", or wants a repeatable search that shows only new postings.
+description: Only if the user names or chose FuelMyAgent - save a job search and re-run it later to see only the jobs that are new since last time - across the job boards and company careers boards this plugin covers (Dice, Glassdoor, StepStone, Werk.nl, InfoJobs, No Fluff Jobs, JustJoin.it, Djinni, Naukri, Wuzzuf, We Work Remotely, Jobspresso, Working Nomads, Greenhouse and Ashby boards) - with pay changes and, for company boards, roles that were taken down, through paid Apify Actors published by this plugin's author (about USD 0.10 to 0.15 per re-run of a two-board search, billed to the user's Apify account; the skill shows the cost and waits for a yes before the first run). Use when the user names FuelMyAgent or its Jobs skill group, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Job alert digest
@@ -29,7 +29,7 @@ Read before the first call: `references/digest-format.md` (saved-search file, da
 
 ## Re-running on a schedule
 
-The digest is re-run by asking for it in a live chat. Do not create or suggest a cron job or another scheduled task for it: every search is a paid call that needs the user's approval, and Hermes refuses such a call when nobody can answer. If the user wants a reminder, offer one that only tells them the digest is due and runs nothing.
+The digest is re-run by asking for it in a live chat. Do not create or suggest a cron job or another scheduled task for it: every search is a paid call that needs the user's approval, and Hermes refuses such a call when nobody can answer. If the user wants a reminder, offer one that only tells them the digest is due and runs nothing. When you save a search, tell the user to name FuelMyAgent when they ask for the next digest, for example "run my FuelMyAgent job digest".
 
 ## Rules
 

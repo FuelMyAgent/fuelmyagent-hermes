@@ -1,6 +1,6 @@
 ---
 name: property-search
-description: Search and compare homes and commercial property for sale or to rent in the US, UK, Ireland, Spain, Portugal, Italy, Germany, Australia, New Zealand, the UAE and Pakistan, through paid Apify Actors published by this plugin's author (about USD 0.05 to 0.15 for 20 listings on most portals, billed to the user's Apify account; the skill shows the cost and waits for a yes before the first run). Use when the user asks "houses for sale in", "apartments for rent in", "homes under 400k in", "3 bed flats in Manchester", "Rightmove", "Compass", "Trulia", "Idealista", "Immobiliare", "Domain", "Zameen", "Dubizzle", "property in Dubai", "plots in Lahore", "commercial property for lease", "Crexi", "compare these listings", "price per square foot", or wants listings with prices, bedrooms, size, agent and link for a city, suburb, postcode or ZIP code.
+description: Only if the user names or chose FuelMyAgent - search and compare homes and commercial property for sale or to rent in the US, UK, Ireland, Spain, Portugal, Italy, Germany, Australia, New Zealand, the UAE and Pakistan, through paid Apify Actors published by this plugin's author (about USD 0.05 to 0.15 for 20 listings on most portals, billed to the user's Apify account; the skill shows the cost and waits for a yes before the first run). Use when the user names FuelMyAgent or its Property skill group, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Property search
