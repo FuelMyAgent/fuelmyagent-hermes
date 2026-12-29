@@ -1,6 +1,6 @@
 {
   "name": "fuelmyagent",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "groups": [
     {
       "group": "property",
@@ -14,8 +14,8 @@
         "sold-price-check"
       ],
       "source": "https://github.com/FuelMyAgent/real-estate-research",
-      "source_version": "1.0.1",
-      "source_commit": "d1d26282fd585b0a09c45e799fe4de8c50763f8e",
+      "source_version": "1.0.2",
+      "source_commit": "35fbb1633a510386fd53475173146db81324f509",
       "files": [
         {
           "path": "skills/agent-broker-leads/SKILL.md",
@@ -99,20 +99,20 @@
         "vendor-due-diligence"
       ],
       "source": "https://github.com/FuelMyAgent/business-verification",
-      "source_version": "1.0.1",
-      "source_commit": "faa243b517104cced9dec6adefb7912b36c0cbd8",
+      "source_version": "1.0.3",
+      "source_commit": "30487e051868f4db28275300736638b98ddce288",
       "files": [
         {
           "path": "skills/business-verification-cost-estimate/SKILL.md",
-          "sha256": "1007d3ad050e27392dda3b6f057bfaf70b2a7cd37765316d4fd8aa53dce83511",
+          "sha256": "0c859db0be0346ecde71b65bc1ab6e88b25bf7be9893a8925afd9bf83825abc3",
           "edited": true,
-          "source_sha256": "87c408b3c719c4645e84d6ab711a4bea3ca1cda60016245514c994d798a5adab"
+          "source_sha256": "c2e9b07b13fb4c246731b561aae44b58ec1a20feae0855a025b0686530a348c6"
         },
         {
           "path": "skills/company-records-check/SKILL.md",
-          "sha256": "13d23d5b36af8fa3230368263c390c938003e008c8671f10ba0678facf86021c",
+          "sha256": "a5b3bed76119d6c55de5889b019176a71e292500fa66f9cdf88a7a57cdeb855c",
           "edited": true,
-          "source_sha256": "09fa595970a1d624eab2ca4b4444b9ebdf7a4554e0634dd0b713b8366c87738b"
+          "source_sha256": "4f774a8fd99531e125a7f6723e8e7e8fc797ec4fd3cb4bfbb2c22c28fbf69c13"
         },
         {
           "path": "skills/company-records-check/references/company-contracts.md",
@@ -120,23 +120,23 @@
         },
         {
           "path": "skills/contractor-license-check/SKILL.md",
-          "sha256": "bdd6f0037a222c391bc4103e72a50bee55ae5100231e893a52d8162f4f590bb2",
+          "sha256": "a18957e102f7af42833522128c116177c2a751299edd490e9cd026da98f297fe",
           "edited": true,
-          "source_sha256": "1f4a2da5f083516655bfc8f61a0370d7e44409eb452442c11b487f1e51db3611"
+          "source_sha256": "42ea8aaeb9eb0b4968c4539854144a5e2e7a1855502bf9b5b89a50a363dfb173"
         },
         {
           "path": "skills/contractor-license-check/references/contractor-contracts.md",
-          "sha256": "7392b09dc1d33022fdf20354bb285d3a70206d498c4c31f11a3974f86c87e28d"
+          "sha256": "8f728fe48154ff44b527bce3ffc5e6a7ae955750250abb9ec89489d7425e3430"
         },
         {
           "path": "skills/professional-license-check/SKILL.md",
-          "sha256": "b734a360c508bd54b3831fb5e49698fdeac2b1df4b976b6f122d243ced4bfb50",
+          "sha256": "6ddc970852bffb698bfcc49893194b7f322b33b4c48ca0f3c41a0aaa3322cbb9",
           "edited": true,
-          "source_sha256": "74f2f5e8bbf6a1b11b36541f5f61e59fdb2a20fd3a4db4a678f0c0599b004263"
+          "source_sha256": "38259c1101149d1423d8bf798dfc3600465939b230433e3be486392380b7b109"
         },
         {
           "path": "skills/professional-license-check/references/professional-contracts.md",
-          "sha256": "3307f5a98fa80060623fb903639ad6c0a589599e5ec3ca3dd3310624b0f9a21c"
+          "sha256": "fbd2b5fb7ce34f1a30784f343d93335168595c86022b495f6a65d93916518af1"
         },
         {
           "path": "skills/sanctions-screening/SKILL.md",
@@ -150,13 +150,13 @@
         },
         {
           "path": "skills/vendor-due-diligence/SKILL.md",
-          "sha256": "18f792111ad1117920d9582cbeb0397d20da42e3629464bf9c9b01db6d894876",
+          "sha256": "74a7e69e3805c4cb2e185a6f26c349f5d8663011027752c325fba13e4efead0a",
           "edited": true,
-          "source_sha256": "f7b42111528e53cbad60ebc500a44184396b0acc0f4f74e6073524f4c936bea2"
+          "source_sha256": "06901490d57bc06da4d13ab5e49ff1f76d23af4ccca5f2a7019dc2e5d3fe8126"
         },
         {
           "path": "skills/vendor-due-diligence/references/price-table.md",
-          "sha256": "484dedabfbb4ae78319aa21fa381bd2f27c20336650cf391b1cae81ac0619bb1"
+          "sha256": "209ba9e45575a7c7070efd706108ddc1bf773c7fcb2f10ff9e0312202031f5df"
         },
         {
           "path": "skills/vendor-due-diligence/references/report-format.md",
@@ -166,11 +166,11 @@
         },
         {
           "path": "skills/vendor-due-diligence/references/source-routing.md",
-          "sha256": "b67364cb9b20c09eee82af9abe66c1f087129a245470c347c75d35a24b9bdc62"
+          "sha256": "0bf399c77d9cbad349ab249aabb5bfc4aef7931c050fd573cbed5b0e05ccebad"
         },
         {
           "path": "skills/vendor-due-diligence/references/verification-rules.md",
-          "sha256": "34a2473753c33a8e9f17085af53cd6cabaf802c23db0343d60bdc306f81cca1c"
+          "sha256": "d9add543b13afc095f9d375169d8706edfd9e2f15eb8797296250777350bdea7"
         }
       ]
     },
@@ -186,8 +186,8 @@
         "skills-to-learn"
       ],
       "source": "https://github.com/FuelMyAgent/job-market-research",
-      "source_version": "1.0.1",
-      "source_commit": "d8b811f797176524f461caccd89d1be391ff8b88",
+      "source_version": "1.0.2",
+      "source_commit": "598f0eac34349fcdcf3f1cbd60841cc3a342110d",
       "files": [
         {
           "path": "skills/company-hiring-check/SKILL.md",
@@ -277,8 +277,8 @@
         "trip-planner"
       ],
       "source": "https://github.com/FuelMyAgent/travel-fare-finder",
-      "source_version": "1.0.1",
-      "source_commit": "e6f9dc0265046a365c8383e3eb0f3d839882aefc",
+      "source_version": "1.0.3",
+      "source_commit": "ecda5c006828c18da333505288b90c7f96bb436e",
       "files": [
         {
           "path": "skills/activity-finder/SKILL.md",
@@ -308,7 +308,7 @@
         },
         {
           "path": "skills/fare-compare/references/fare-contracts.md",
-          "sha256": "d6baadaa41fac6b3a68c203c269cf0d992306323b8534525c28922296b9148e0"
+          "sha256": "a696c69c12762e87d3b33eac85b84eb37cf129d949ffd6ab0f6305e84aacea12"
         },
         {
           "path": "skills/fare-compare/references/fare-format.md",
@@ -320,7 +320,7 @@
         },
         {
           "path": "skills/fare-compare/references/price-table.md",
-          "sha256": "e49029ba081b8bc4fe542fcc783ce7724b92b1e5eeefbd273a9024f4618b8038"
+          "sha256": "aa762baea79e7526e7b35e3bf56832557f60f0141c1d71ddf935f9e7468f3fca"
         },
         {
           "path": "skills/fare-compare/references/travel-rules.md",
@@ -328,9 +328,9 @@
         },
         {
           "path": "skills/flexible-dates/SKILL.md",
-          "sha256": "62308f9b058e27b396caab3b9a08c5e89a98e4fa1de42dac658b5b7de460c365",
+          "sha256": "3b30275d875864b512f51c6af02c8f94374895c3150ea1e145dbbfc5d7be5c73",
           "edited": true,
-          "source_sha256": "219610b5bce32ba32b7c8ac7e405734ba97a0d3945f5dac0e368aacea28b3033"
+          "source_sha256": "c20f1de7dca27e2f496ca7d8aa7c3a9b276c05adba70d19fc0db94cda3818e6e"
         },
         {
           "path": "skills/restaurant-finder/SKILL.md",
@@ -354,9 +354,9 @@
         },
         {
           "path": "skills/travel-cost-estimate/SKILL.md",
-          "sha256": "548ecedcff82e00a187971b70541427af33b1d18cf1192bf6788f8c879869607",
+          "sha256": "a51b6412fc40543acc7cd88e0c42c3e30f8dad28f1e273bc0d545ad20241e147",
           "edited": true,
-          "source_sha256": "0a01e745d5d8060ec431744f9630aa970340207e50bf1d7cf20fa4c60c496602"
+          "source_sha256": "dc50a81a96d84abf69df25c5d60d02a3ea64f1b7a2007a122b8420fbc344b482"
         },
         {
           "path": "skills/trip-planner/SKILL.md",
@@ -373,6 +373,239 @@
           "sha256": "7c677b3b7e47d11e09a316c807595c5b6006ee7e6b0fb2768ff5928c4a546f00",
           "edited": true,
           "source_sha256": "fab79d6200a05dcf3028ca9e75ffee2fd9b61ed688c0302e8ea4d63e3d05a739"
+        }
+      ]
+    },
+    {
+      "group": "vehicles",
+      "server": "vehicle-market-data",
+      "skills": [
+        "car-auctions",
+        "equipment-prices",
+        "ev-specs",
+        "fair-price-check",
+        "listing-watch",
+        "salvage-yard-search",
+        "used-car-search",
+        "vehicle-cost-estimate"
+      ],
+      "source": "https://github.com/FuelMyAgent/vehicle-equipment-market",
+      "source_version": "1.0.2",
+      "source_commit": "876a577866ca14932d17e8cc7dc0ddebabde6491",
+      "files": [
+        {
+          "path": "skills/car-auctions/SKILL.md",
+          "sha256": "8d4f1f4b21b8d0d4feaa4511c9548e6bf75967e8516d1f658f3afd316e1991d2",
+          "edited": true,
+          "source_sha256": "a1f235fe4f655f93e3f62c1f49198e7ccefc337cf6cd60443e3734132aeeaeb6"
+        },
+        {
+          "path": "skills/car-auctions/references/auction-contracts.md",
+          "sha256": "3e5ce7cc512ac561d30c75e3a5f67cfe964d1b67f0f22439c18a4d85080e1667"
+        },
+        {
+          "path": "skills/equipment-prices/SKILL.md",
+          "sha256": "3aac82e6ee55238f34bfd19e2cc809091da1c2f35c9b1a7fa36a088c769e1da0",
+          "edited": true,
+          "source_sha256": "3e9760f71cdd6344e4bc26dae13be4d271e61bcae6b3bf068fca4b72e2fe8174"
+        },
+        {
+          "path": "skills/equipment-prices/references/equipment-contracts.md",
+          "sha256": "b685539e68003edceff808cd9dee8f83c70dcce55e81e7e5395c94d1d151ee68"
+        },
+        {
+          "path": "skills/ev-specs/SKILL.md",
+          "sha256": "44174d6f76fabbde40632922c81267a842bcb7d976c42a1131b79d0f1d2c1ff8",
+          "edited": true,
+          "source_sha256": "09680fd703e814e0111ec1fd798d34fe5069bb56a69bb66f0e7df1b040e39208"
+        },
+        {
+          "path": "skills/ev-specs/references/ev-contract.md",
+          "sha256": "4c75483c0786cc62161cc62cf8077303aaaa496a68f75c06eb6523aa52c81ae8"
+        },
+        {
+          "path": "skills/fair-price-check/SKILL.md",
+          "sha256": "2cf5c3fc8707b46bbec0915ec4d38fe9f381a071139597f007f02427fb95c203",
+          "edited": true,
+          "source_sha256": "33d8224c51a13bfba52f7dad3c403ce209de2a1f940ebd4512068b2c59300dac"
+        },
+        {
+          "path": "skills/fair-price-check/references/price-method.md",
+          "sha256": "cf4ac9bf593d8003675d66c711eabb48c2092ac2fb37dbf316556aad153753b8"
+        },
+        {
+          "path": "skills/listing-watch/SKILL.md",
+          "sha256": "64f9cd05ade5d2b2d26f04173b8473d0c8c872383e7da616b38f06f022f24469",
+          "edited": true,
+          "source_sha256": "30e262cb7e7647b426d941b7ce8c2553265269a581ec7626749374714c0d6328"
+        },
+        {
+          "path": "skills/listing-watch/references/watch-format.md",
+          "sha256": "0050c02d3b58f1b5bbf7c2c56e4d4db881a3ce1fdcff0c8bca8fc1865096dbf9"
+        },
+        {
+          "path": "skills/salvage-yard-search/SKILL.md",
+          "sha256": "d9e3000d16ba2727854186c442eadd9452017169696115ccb994c43306beb2ec",
+          "edited": true,
+          "source_sha256": "b55a897507c8ef84bc07a830c3149391b7b6333662352468ca1e8a03944556c2"
+        },
+        {
+          "path": "skills/salvage-yard-search/references/row52-contract.md",
+          "sha256": "a265fed8640d49dd725dc8b9e98d22f1bb6eecabfebfe6fd6ebf40cd3950fd15"
+        },
+        {
+          "path": "skills/used-car-search/SKILL.md",
+          "sha256": "b214b64518891003575372c0731dae32eafc07f0b9b408769cf3e6469bd41763",
+          "edited": true,
+          "source_sha256": "783df62c30c27316042f924208c42727f166b16fe9d66945289ce28318242078"
+        },
+        {
+          "path": "skills/used-car-search/references/car-listing-contracts.md",
+          "sha256": "df3fac0b3a38b7325c9c501018738a98e0f60f4860d860b818c9e581c8be722f"
+        },
+        {
+          "path": "skills/used-car-search/references/listing-format.md",
+          "sha256": "0e5397b6cb4c6b8bf30fee4ff142d6d7bfdcadddf1434b9bbd4463f041cd6dd4"
+        },
+        {
+          "path": "skills/used-car-search/references/market-rules.md",
+          "sha256": "b75750c5a2f22b7508e321c67dc014a89b96ac70e1af3073813bd332312999a6"
+        },
+        {
+          "path": "skills/used-car-search/references/price-table.md",
+          "sha256": "ec36c33ecaa001c6c834a4e3b2c522d5f2d9314cc38f2ea4efd4a4935a598b35"
+        },
+        {
+          "path": "skills/used-car-search/references/source-routing.md",
+          "sha256": "9b9f6d1330cc3d0aaf4d441ebdef226bea6814bb838d6afec893081a2bb0e3c4"
+        },
+        {
+          "path": "skills/vehicle-cost-estimate/SKILL.md",
+          "sha256": "b60b7cd55aad86c65fa762a91bb782732ab152dbb6bdb2f1c71d9d15fb071d79",
+          "edited": true,
+          "source_sha256": "ccd2a1a78aac7372c2eaf14ba9b41fc3a7d3757925c9088b2062441b9904bb2a"
+        }
+      ]
+    },
+    {
+      "group": "resale",
+      "server": "resale-listings",
+      "skills": [
+        "classifieds-search",
+        "collectibles-auctions",
+        "estate-sale-finder",
+        "fashion-resale",
+        "rare-book-search",
+        "resale-cost-estimate",
+        "resale-price-check",
+        "resale-watch",
+        "used-device-prices"
+      ],
+      "source": "https://github.com/FuelMyAgent/resale-classifieds",
+      "source_version": "1.0.2",
+      "source_commit": "ec70b42399e2a2b500226f43b005ced5b4d2c41d",
+      "files": [
+        {
+          "path": "skills/classifieds-search/SKILL.md",
+          "sha256": "e65a9fd100a1efffca10f36830dab723df5ed535552b43f7485d11b4fb37343e",
+          "edited": true,
+          "source_sha256": "1a486b01b11a0464c1317b0c1737d88b397439809a909f0adaaf8bbfcbd8e3aa"
+        },
+        {
+          "path": "skills/classifieds-search/references/classifieds-contracts.md",
+          "sha256": "886b8d2ea095ab9fc0ea98be1346063e0be6b2aa5830074f269c48a248130e6e"
+        },
+        {
+          "path": "skills/classifieds-search/references/listing-format.md",
+          "sha256": "18ce6237f5f3080bcb9bf7969da78332e6b98f184da88fcb382af028a93777ae"
+        },
+        {
+          "path": "skills/classifieds-search/references/price-table.md",
+          "sha256": "9c493afe717d6d96cba278ced010751d03919782248c6742cc4a82547ef7f920"
+        },
+        {
+          "path": "skills/classifieds-search/references/resale-rules.md",
+          "sha256": "a456078b854d50e80bddac31a415a1bab748d6f129f54348ed2028749b595705"
+        },
+        {
+          "path": "skills/classifieds-search/references/source-routing.md",
+          "sha256": "472ec1158b12c32d3657fd91f4416926e201bdd526cdeb6e9b8ea560a04e87bd"
+        },
+        {
+          "path": "skills/collectibles-auctions/SKILL.md",
+          "sha256": "eee80ea5a889f928c747d8a01f5901ade71698054045d3f6bb1824eb230e14b7",
+          "edited": true,
+          "source_sha256": "52bcbc50f0c95f82faa7d6173491b967dadd2bc9e42e1db5d54d5e652f054fef"
+        },
+        {
+          "path": "skills/collectibles-auctions/references/liveauctioneers-contract.md",
+          "sha256": "0017df75a85386eaa04c1ae78f9b5ed3658559b7b919904dd0d00fdf3af362b1"
+        },
+        {
+          "path": "skills/estate-sale-finder/SKILL.md",
+          "sha256": "8e55efacf0006728c336a0b52b261d4779959f8b787c92c95a3c6983d965af38",
+          "edited": true,
+          "source_sha256": "832c4badc6a1a4d079f7fe695632556b2eda864283dbdcb2fecc976cffb33990"
+        },
+        {
+          "path": "skills/estate-sale-finder/references/estate-sale-contract.md",
+          "sha256": "4dbb527cecd038b67d6759871339e45fe4c684a27841990439a109ce18156a42"
+        },
+        {
+          "path": "skills/fashion-resale/SKILL.md",
+          "sha256": "e7ff55f24b74fa10641c2ac32b885bbf325a337ae2a6da0a64e984dc453697e6",
+          "edited": true,
+          "source_sha256": "aeec4db88520ab97d66593c2b83f827fc8931cb8a91e1cce15cb6681e4d6fcdd"
+        },
+        {
+          "path": "skills/fashion-resale/references/fashion-contracts.md",
+          "sha256": "d56987b62d19c7138b9a11cc08322109423499b968468405a871d2b3e25d6a64"
+        },
+        {
+          "path": "skills/rare-book-search/SKILL.md",
+          "sha256": "9ffa091ac2e734a2a370a2bd5128908921819d65683118e387c2e52fc68066e9",
+          "edited": true,
+          "source_sha256": "bbeee8810871c32404bd9c6a95ad76808c65977ac06aa813da4be89baabf7f17"
+        },
+        {
+          "path": "skills/rare-book-search/references/vialibri-contract.md",
+          "sha256": "3ceca61f1ec6df03cfb9ca8202cdb9b7eeefd1f3b7510e0035cbf449db7c9754"
+        },
+        {
+          "path": "skills/resale-cost-estimate/SKILL.md",
+          "sha256": "19509f74a09fdcdff11699bf7a5695c96876a411c4c40aec12e840406c8ea460",
+          "edited": true,
+          "source_sha256": "6b69fe31df960f5c078d8935b7ecda441f9af77f8a7c3ab0ad885fbb52be8557"
+        },
+        {
+          "path": "skills/resale-price-check/SKILL.md",
+          "sha256": "b45d46ef3082e9b62e66b44a6bdb4d4f922f375ce3ad8df87cae75487c4cd522",
+          "edited": true,
+          "source_sha256": "094e47adad2288d65fda02f2f62ee7ffe1317ce5fef7b28d2848705109c939bd"
+        },
+        {
+          "path": "skills/resale-price-check/references/price-method.md",
+          "sha256": "48dfccaf7cbe35470e71d45594215dbf7ab9a7233c5927b97947e81f55f9b6e8"
+        },
+        {
+          "path": "skills/resale-watch/SKILL.md",
+          "sha256": "5f1f930569d2b188769a6fb6ffe94660c3005f871fa9b77f0c61376c66745641",
+          "edited": true,
+          "source_sha256": "5f659c6eaa2d21c1932f6651d622724e2a6531c372fa00c7e96624acfcece596"
+        },
+        {
+          "path": "skills/resale-watch/references/watch-format.md",
+          "sha256": "4746f3faf45376c38be6314612c75836284463feca213d9c37672e43cf96971c"
+        },
+        {
+          "path": "skills/used-device-prices/SKILL.md",
+          "sha256": "f1a5c21ff4091ef5564ae408f9f9abf7837cb8d8e627287982b2f9a5172fc19f",
+          "edited": true,
+          "source_sha256": "4b3b4a035c8af2f73107576bc4786f1445dbfc7b9637024f72e51f32e63b2971"
+        },
+        {
+          "path": "skills/used-device-prices/references/swappa-contract.md",
+          "sha256": "f01986a5482024192c2760c595fd583882bb89eb180497bf3f9ef8f352bd86fb"
         }
       ]
     }

@@ -1,6 +1,6 @@
 # Price table
 
-This is the only price list for the plugin. Every skill works out costs from this file. Paths in this file are relative to the `vendor-due-diligence` skill folder. The prices are Apify Store pay-per-event prices on the FREE tier, read from each Actor's live listing on 2026-12-17. Paid Apify plans pay the same or less: up to about 20 percent less on the top tiers for most Actors, about a third less for Florida DBPR and Minnesota franchises, up to 40 to 60 percent less for NASBA, Colorado and Connecticut, and only about 12 percent less for FMCSA. All Actors belong to Apify user `muhammadafzal`.
+This is the only price list for the plugin. Every skill works out costs from this file. Paths in this file are relative to the `vendor-due-diligence` skill folder. The prices are Apify Store pay-per-event prices on the FREE tier, read from each Actor's live listing on 2026-12-17 and compared again on 2026-12-24, with no change. Paid Apify plans pay the same or less: up to about 20 percent less on the top tiers for most Actors, about a third less for Florida DBPR and Minnesota franchises, up to 40 to 60 percent less for NASBA, Colorado and Connecticut, and only about 12 percent less for FMCSA. All Actors belong to Apify user `muhammadafzal`.
 
 A record is charged when it is written to the dataset. Every run also charges a start event for each started GB of the Actor's default memory: one event for every Actor below except `az-roc-contractor-license-scraper` (2 GB, two events) and `sec-form-d-scraper` (4 GB, four events); `minnesota-franchise-registrations-scraper` has no start event. The start fee column below is the total per run, with those extra events already included. A lookup that finds nothing normally charges only the start fee. Not documented either way: whether the Impressum Actor bills the empty record it writes for a site without a legal notice, and whether Arizona rows removed by its status and classification filters are billed.
 
@@ -66,6 +66,7 @@ Always estimate as **runs × start fee + records × price per record**. A run re
 ## Typical checks
 
 - One contractor license on most state boards: about USD 0.01 to 0.03. Arizona: about USD 0.15 a license.
+- Several Virginia licenses: one run for every 10 numbers, because DPOR refuses longer runs. 25 licenses in 3 runs: about USD 0.17.
 - One professional license (CPA, broker, California or Illinois board, daycare, cannabis license, USDOT number): about USD 0.01 to 0.04.
 - One company record (state registry, SEC, nonprofit, KRS): about USD 0.01 to 0.06.
 - One sanctions name screen: about USD 0.01 to 0.11, depending on how many rows match.

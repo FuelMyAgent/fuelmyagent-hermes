@@ -32,7 +32,7 @@ For any other profession or place, say the plugin has no source for it and point
 
 1. **Pin down who and where.** Profession, state, and the license number, CRD, USDOT or MC number if the user has it; otherwise the name and city. For a CPA, always get the surname. For California, map the profession to the DCA `agency` key (registered nurse `registeredNursing`, pharmacist `pharmacy`, structural pest control `structuralPest`, and so on); for Illinois, use the State's wording (`REGISTERED PROFESSIONAL NURSE`). If the purpose is screening an individual for employment, tenancy, credit or insurance, follow the verification rules and do not run the check.
 
-2. **Build the input** from the contract, with a small cap (1 for a number, 3 to 5 for a name) and the settings that keep lapsed records visible: `includeInactive: true` (California DCA), `licenseStatus: "All statuses"` (cannabis), `status: "all"` (daycare). Send the real surname to NASBA (its default is "Smith"), `recordType: "firm"` for a broker-dealer, and the one state to the daycare Actor.
+2. **Build the input** from the contract, with a small cap (1 for a number, 3 to 5 for a name) and the settings that keep lapsed records visible: `includeInactive: true` (California DCA), `licenseStatus: "All statuses"` (cannabis), `status: "all"` (daycare). For Virginia, send at most 10 license numbers per run and start the runs one after another. Send the real surname to NASBA (its default is "Smith"), `recordType: "firm"` for a broker-dealer, and the one state to the daycare Actor.
 
 3. **Estimate and ask.** Work out runs × start fee + rows × price per row from the price table; Illinois has a USD 0.026 start fee. Before the first paid run in a conversation, however small, tell the user in one short message which Actor you will run, that it is a paid Actor published by this plugin's author on Apify and billed to their Apify account, and the estimate (for example "about USD 0.01 to look up CRD 3081088 on BrokerCheck"), and wait for a yes. A request to check someone is not a yes. After a yes, ask again before any run estimated above USD 0.50.
 
@@ -51,7 +51,7 @@ A license card: Name as on the record, License or registration number, Board or 
 - Child care: capacity, facility type, enforcement actions, Texas inspection and deficiency counts, quality rating.
 - Cannabis: license type, designation, term, status date, legal and DBA names.
 - City license: account number, start and expiry dates; say the source gives no status.
-- Virginia DPOR: board, rank, expiry; work out "current" or "expired" from the expiry date and say that is how it was done.
+- Virginia DPOR: license type, rank, expiry, and DPOR's `status` when the row has one (`REVOKED` or `TERMINATED` counts more than a future expiry date). When it is empty, work out "current" or "expired" from the expiry date and say that is how it was done. When `hasComplaintsTab` is true, say that DPOR's record has a Complaints tab and that its cases were not read.
 
 Then the cost line: "Apify cost: about USD X for N records in M runs, billed to your Apify account," from the price table, never from usage figures in a run response. End with the line that this is the public record as the regulator publishes it, not a certified verification.
 
@@ -69,6 +69,7 @@ Then the cost line: "Apify cost: about USD X for N records in M runs, billed to 
 - BrokerCheck finds no firm: `recordType` was `individual`. Rerun with `firm`.
 - Daycare: nothing found in Pennsylvania or Colorado can mean the program is closed, because those states list open programs only. Say so.
 - HdL returns nothing: the city may not use an HdL portal, or the name differs. Say which portal was searched.
+- Virginia returns fewer rows than the license numbers you sent, or none, and the status message says "DPOR refused further requests" or starts "Blocked": the numbers without a row were not checked. List them as not checked, never as "not found", and offer another run after a few minutes.
 - FMCSA name search returns many carriers: the name is too broad. Ask for the USDOT or MC number.
 
 ## Approval and unattended runs

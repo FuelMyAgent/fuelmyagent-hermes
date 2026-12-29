@@ -28,7 +28,7 @@ Read before the first call: `references/verification-rules.md`, `references/sour
 
 5. **Run the checks.** Start the license, registry and court-opinion runs together, at most 3 at a time, with inputs taken from each contract (identifier and small cap; the "all statuses" settings; the overrides the price table lists). When a principal's name comes from the company record, start that sanctions screen after the registry run returns.
 
-6. **Wait and fetch**: `get-actor-run` with `waitSecs: 45` until each run reaches `SUCCEEDED`, `FAILED`, `ABORTED` or `TIMED-OUT` (up to 10 times), then `get-dataset-items`. Read each run's status message: a `SUCCEEDED` run whose message starts "Failed" is a failed check. Never report a check as done while its run is still running, and never invent rows.
+6. **Wait and fetch**: `get-actor-run` with `waitSecs: 45` until each run reaches `SUCCEEDED`, `FAILED`, `ABORTED` or `TIMED-OUT` (up to 10 times), then `get-dataset-items`. Read each run's status message: a `SUCCEEDED` run whose message starts "Failed" or "Blocked" is a failed check. Never report a check as done while its run is still running, and never invent rows.
 
 7. **Match and reconcile**: check that each record is the vendor asked about (identifier, name, city). Compare the names: license holder, registered company and the name the user gave. When a name search returns several candidates, ask which one before writing the report.
 

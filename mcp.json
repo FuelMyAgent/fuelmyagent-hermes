@@ -16,6 +16,14 @@
     "travel-data": {
       "type": "streamable-http",
       "url": "https://mcp.apify.com/?tools=muhammadafzal/deutsche-bahn-train-tickets-connections-scraper,muhammadafzal/sncf-train-ticket-connection-scraper,muhammadafzal/trenitalia-train-ticket-connection-scraper,muhammadafzal/italo-scraper,muhammadafzal/national-rail-train-ticket-connection-scraper,muhammadafzal/sj-train-tickets-connections-scraper,muhammadafzal/flixbus-route-price-scraper,muhammadafzal/us-intercity-rail-bus-scraper,muhammadafzal/google-flights-scraper-api,muhammadafzal/momondo-flight-prices-scraper,muhammadafzal/ourairports-global-airport-database-scraper,muhammadafzal/hostelz-hostel-listings-scraper,muhammadafzal/tripadvisor-review-hospitality-leads,muhammadafzal/opentable-scraper,muhammadafzal/tabelog-japan-restaurant-scraper,muhammadafzal/eventbrite-event-scraper,muhammadafzal/google-events,muhammadafzal/alltrails-scraper,muhammadafzal/openchargemap-ev-station-scraper,muhammadafzal/gdacs-disaster-alerts-scraper"
+    },
+    "vehicle-market-data": {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=muhammadafzal/carfax-used-cars-scraper,muhammadafzal/carmax-scraper,muhammadafzal/cars-for-sale-scraper,muhammadafzal/autoscout24-scraper,muhammadafzal/trade-me-motors-scraper,muhammadafzal/yallamotor-gcc-car-scraper,muhammadafzal/cars-and-bids-scraper,muhammadafzal/bring-a-trailer-auctions-scraper,muhammadafzal/copart-public-search-scraper,muhammadafzal/ev-database-scraper,muhammadafzal/row52-scraper,muhammadafzal/rock-and-dirt-scraper,muhammadafzal/machinery-trader-scraper,muhammadafzal/machineryzone-scraper,muhammadafzal/machineseeker-scraper,muhammadafzal/iron-planet-scraper,muhammadafzal/auctiontime-scraper,muhammadafzal/caterpillar-catalog-scraper"
+    },
+    "resale-listings": {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=muhammadafzal/craigslist-scraper,muhammadafzal/offerup-us-marketplace-scraper,muhammadafzal/kijiji-ca-scraper,muhammadafzal/gumtree-scraper-au-uk-nz-za,muhammadafzal/wallapop-listings-scraper,muhammadafzal/ricardo-ch-scraper,muhammadafzal/chotot-com-scraper,muhammadafzal/bonanza-marketplace-scraper,muhammadafzal/swappa-listings-scraper,muhammadafzal/grailed-fashion-scraper,muhammadafzal/vestiaire-collective-scraper,muhammadafzal/liveauctioneers-scraper,muhammadafzal/vialibri-books-scraper,muhammadafzal/estate-sale-garage-sale-finder"
     }
   }
 }

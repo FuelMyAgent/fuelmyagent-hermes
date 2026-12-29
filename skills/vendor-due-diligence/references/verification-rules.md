@@ -22,7 +22,7 @@ The plugin checks **public licensing and business records**: whether a contracto
 ## "Not found" is not "unlicensed"
 
 A search that returns no record means only that this source, with this input, returned nothing. Before telling the user a license or company was not found:
-1. Check the run itself. It must have finished `SUCCEEDED`, and its status message, and its key-value record `OUTPUT` when it has one, must not report a failure. A run can finish `SUCCEEDED` with no rows and a message that starts "Failed" when the board's website has changed. The Nevada Actor did this in a test run on 2026-12-17. Such a run is a failed check, not a "not found": list it under "Not checked" with the Actor's message and the board's own lookup page.
+1. Check the run itself. It must have finished `SUCCEEDED`, and its status message, and its key-value record `OUTPUT` when it has one, must not report a failure. A run can finish `SUCCEEDED` with no rows and a message that starts "Failed", because the board's website has changed (Nevada on 2026-12-17), or "Blocked", because the board's website refused the run (Virginia on 2026-12-24). Such a run is a failed check, not a "not found": list it under "Not checked" with the Actor's message and the board's own lookup page. A run can also stop partway and say so (Virginia: "DPOR refused further requests"): its rows are good, but a license it did not return is "Not checked" too.
 2. Check the input: the right board and license type (Michigan, Connecticut, Washington and California DCA search one type or board at a time), the exact license-number format, the legal name rather than a trade name or the other way round.
 3. Check that the "all statuses" setting was sent; otherwise expired, suspended and revoked records are hidden.
 4. Say whether the source lists active records only (Oregon CCB, New York DOS, Wisconsin franchises, Pennsylvania and Colorado daycare data): there, absence means "not on the active list as of <date>".
@@ -50,8 +50,8 @@ Use these plain labels in answers, each followed by the source's own status text
 | Label | When |
 |---|---|
 | Active | the source says active, current, issued, registered, in good standing, or `isActive`/`isCurrent`/`isActiveRegistration`/`appearsActiveAndUnexpired` is true |
-| Expired or lapsed | expired, not renewed, past `expirationDate` with no active status, inactive, cancelled, surrendered, retired |
+| Expired or lapsed | expired, not renewed, past `expirationDate` with no active status, inactive, cancelled, surrendered, retired, terminated |
 | Suspended or on probation | suspended, probation, limited operations, active - non-compliant |
 | Revoked or dissolved | revoked, null and void, dissolved, administratively dissolved (for a company shown only as inactive, such as Sunbiz `INACT`, use "Expired or lapsed" and give the last event) |
-| Unclear | the source gives no status (Virginia DPOR, HdL): work it out from the expiry date and say so |
+| Unclear | the source gives no status (HdL, and Virginia DPOR on most licenses): work it out from the expiry date and say so |
 | Not found | see "Not found is not unlicensed" above |

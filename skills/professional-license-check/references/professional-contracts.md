@@ -1,6 +1,6 @@
 # Professional and business license Actor contracts
 
-Professional boards, regulated businesses and city business licenses, read on 2026-12-17 from the Actors' live schemas, and each had one small test run through these contracts the same day; notes that say "seen in a test run" come from those runs. Paths in this file are relative to the `professional-license-check` skill folder. Prices are in `../vendor-due-diligence/references/price-table.md`; Texas TDLR programs (electricians, cosmetologists, tow trucks, auctioneers and others) are in `../contractor-license-check/references/contractor-contracts.md`. Tool names are `muhammadafzal--<slug>`, possibly with a server prefix, underscores or a shortened suffix. Never add fields an input does not list.
+Professional boards, regulated businesses and city business licenses, read on 2026-12-17 from the Actors' live schemas and compared with them again on 2026-12-24. Each had one small test run through these contracts on 2026-12-17, and Virginia had more on 2026-12-24; notes that say "seen in a test run" come from those runs. Paths in this file are relative to the `professional-license-check` skill folder. Prices are in `../vendor-due-diligence/references/price-table.md`; Texas TDLR programs (electricians, cosmetologists, tow trucks, auctioneers and others) are in `../contractor-license-check/references/contractor-contracts.md`. Tool names are `muhammadafzal--<slug>`, possibly with a server prefix, underscores or a shortened suffix. Never add fields an input does not list.
 
 ---
 
@@ -42,18 +42,20 @@ Dataset row: `name` ("SMITH, AARON"), `licenseNumber`, `licenseType`, `status`, 
 
 ## Virginia, every DPOR profession: `virginia-dpor-professional-license-scraper`
 
-Virginia Department of Professional and Occupational Regulation live license lookup: contractors, real estate, appraisers, architects, engineers, surveyors, cosmetologists, barbers and the other DPOR boards. Returns current **and** expired licenses. **There is no status field**: the status comes from `expirationDate` (past = expired). Discipline is not included.
+Virginia Department of Professional and Occupational Regulation live license lookup: contractors, real estate, appraisers, architects, engineers, surveyors, cosmetologists, barbers and the other DPOR boards. Returns current, expired **and** revoked licenses. **`status` is DPOR's own word and is null on most licenses**: in test runs contractor licenses showed `REVOKED` or `TERMINATED`, appraiser licenses `Active` or `Inactive`, and all others nothing. `REVOKED` or `TERMINATED` means the license is not valid, whatever `expirationDate` says; a revoked license can still show a future date. When `status` is null, use `expirationDate` (past = expired). Disciplinary cases are not included: `hasComplaintsTab` only says that the record has a Complaints tab.
 
 Input:
 ```json
 {"licenseNumbers": ["0401002296"], "includeDetails": true, "maxResults": 1}
 ```
 By name: `{"searchQueries": ["Blue Ridge Builders"], "includeDetails": true, "maxResults": 10}`.
+- **Send at most 10 `licenseNumbers` per run, one Virginia run after another, with a few minutes between them.** DPOR often refuses further requests after about 10 records (between 7 and 16 in test runs) and can refuse a run from the start.
+- **Read the status message of every run.** "DPOR refused further requests": the rows are complete, but the numbers without a row were not checked. A message that starts "Blocked": nothing was checked, and the start fee was charged. Report those numbers as not checked, never as "not found", and offer another run after a few minutes. Only after "all matching records processed" does a number without a row mean that DPOR has no such license.
 - `licenseNumbers`: exact. `searchQueries`: DPOR's free-text search over names, addresses and license types; up to about 200 matches per term, across every board, so check the name, `board` and `licenseType` in each row. The first match can be a different business whose name or DBA contains the words (seen in a test run).
-- `includeDetails`: default true; keep it, because `false` drops `expirationDate`, `rank` and `dbaNames` without saving anything.
+- `includeDetails`: default true; keep it, because `false` drops `expirationDate`, `rank` and `dbaNames` without saving anything (`status` stays).
 - `maxResults`: default 25. `requestDelayMs`: default 750.
 
-Dataset row: `licenseNumber`, `name`, `address` (as DPOR shows it, often city, state and ZIP), `licenseType`, `board`, `dbaNames[]`, `rank` (as DPOR shows it), `expirationDate`, `sourceUrl`, `sourceSearchUrl`, `scrapedAt`, `warnings[]`.
+Dataset row: `licenseNumber`, `name`, `address` (as DPOR shows it, often city, state and ZIP), `licenseType`, `board` (null for a number search and for a name search with one match), `dbaNames[]`, `rank` (as DPOR shows it), `status`, `expirationDate`, `hasComplaintsTab`, `sourceUrl` (DPOR's search page: the user enters the number there, because DPOR has no link to one record), `sourceSearchUrl`, `scrapedAt`, `warnings[]`.
 
 ---
 

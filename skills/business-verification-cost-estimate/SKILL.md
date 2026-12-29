@@ -5,7 +5,7 @@ description: Only if the user names or chose FuelMyAgent - estimate what a contr
 
 # Business verification cost estimate
 
-Prices are in `../vendor-due-diligence/references/price-table.md` (FREE-tier Apify Store prices, read on 2026-12-17). Use that file as the only source; do not quote other numbers. Do not run any Actor from this skill.
+Prices are in `../vendor-due-diligence/references/price-table.md` (FREE-tier Apify Store prices, read on 2026-12-17 and compared again on 2026-12-24). Use that file as the only source; do not quote other numbers. Do not run any Actor from this skill.
 
 ## How billing works (two or three sentences when asked)
 
@@ -15,7 +15,7 @@ The plugin is free. Each source is a pay-per-event Actor that this plugin's auth
 
 1. Route the request with `../vendor-due-diligence/references/source-routing.md` and decide the Actors.
 2. Count records per Actor: 1 for a lookup by license number or other identifier; the cap you will send (3 to 5) for a name search; up to 50 rows per sanctions name; up to 20 court opinion items; the number of filings asked for (SEC, Form D, KRS, franchise documents).
-3. Count runs: usually one per lookup. Several identifiers in one run where the Actor takes a list (CSLB license numbers, FINRA, FMCSA, Sunbiz, New York, the three-state registry, SEC, ProPublica, KRS, KRZ, Impressum), which saves start fees; one run per sanctions name.
+3. Count runs: usually one per lookup. Several identifiers in one run where the Actor takes a list (CSLB license numbers, FINRA, FMCSA, Sunbiz, New York, the three-state registry, SEC, ProPublica, KRS, KRZ, Impressum), which saves start fees; one run for every 10 license numbers on Virginia DPOR; one run per sanctions name.
 4. Cost per Actor = runs × start fee + records × price per record. The table's start fee is the total per run: it already includes Arizona ROC's two start events and Form D's four. Minnesota franchises has no start event.
 5. Present a small table (Actor, records, runs, per record, subtotal) and the total as "about USD X", or a range when the record count depends on what the source finds (sanctions rows, name matches, court items). Say that a lookup finding nothing costs only the start fee.
 6. When the user asks for the cheapest option:

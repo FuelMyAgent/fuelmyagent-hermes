@@ -1,6 +1,6 @@
 # Contractor license Actor contracts
 
-State contractor-board Actors, read on 2026-12-17 from the Actors' live schemas. All of them except Arizona and California CSLB had one small test run through these contracts the same day; notes that say "seen in a test run" come from those runs. Paths in this file are relative to the `contractor-license-check` skill folder. Prices are in `../vendor-due-diligence/references/price-table.md`; Virginia (all DPOR professions, contractors included) is in `../professional-license-check/references/professional-contracts.md`. Tool names are `muhammadafzal--<slug>`, possibly with a server prefix, underscores or a shortened suffix.
+State contractor-board Actors, read on 2026-12-17 from the Actors' live schemas and compared with them again on 2026-12-24. All of them except Arizona and California CSLB had one small test run through these contracts on 2026-12-17, and Nevada, Oregon and Tennessee had more on 2026-12-24; notes that say "seen in a test run" come from those runs. Paths in this file are relative to the `contractor-license-check` skill folder. Prices are in `../vendor-due-diligence/references/price-table.md`; Virginia (all DPOR professions, contractors included) is in `../professional-license-check/references/professional-contracts.md`. Tool names are `muhammadafzal--<slug>`, possibly with a server prefix, underscores or a shortened suffix.
 
 Every input below rejects or ignores fields it does not list; never add fields. Dates are shown as each source gives them; several keep `MM/DD/YYYY`.
 
@@ -202,7 +202,7 @@ By company: `{"searchMode": "companyName", "searchQuery": "Silver State Electric
 - `searchMode`: `licenseNumber` (default), `companyName`, `principalName`. `searchQuery`: **default "0014202"**, billed when missing; always send.
 - `nvBusinessId` (company mode only), `principalCompanyName` (principal mode only): refinements.
 - `maxResults`: default **1**, maximum 25. A name search with 1 returns only the first match: send 5.
-- In a test run on 2026-12-17 the Actor finished `SUCCEEDED` with no rows and the status message "Failed: the NSCB response could not be parsed or the request failed"; its `OUTPUT` record said the board's search page had changed. Read the status message before reporting "not found": a "Failed" message is a failed check.
+- On 2026-12-17 the board changed its search page, and a run finished `SUCCEEDED` with no rows and the status message "Failed: the NSCB response could not be parsed or the request failed". The Actor has been repaired since: searches by number, company and principal returned records on 2026-12-24. Still read the status message before reporting "not found": a "Failed" message is a failed check.
 
 Dataset row: `licenseNumber`, `businessName`, `dbaName`, `nvBusinessId`, `licenseStatus`, `statusReason`, `statusDate`, `originDate`, `expirationDate`, `businessType`, `monetaryLimit` (text such as "$40,000.00"), `classifications[]`, `limitation`, `mailingAddress` and `physicalAddress` {street1, street2, city, state, postalCode, phone}, `principals[]` {name, relationship}, `qualifiedIndividuals[]` {name, qualifierType}, `bondDetails[]` {bondType, bondNumber, bondAgent, suretyCompany, amount, effectiveDate}, `searchMode`, `searchQuery`, `sourceUrl`, `sourceSearchUrl`, `retrievedAt`.
 
@@ -216,9 +216,10 @@ Input:
 ```json
 {"licenseNumber": "1441", "maxResults": 5}
 ```
-By name: `{"name": "Cascade Remodel", "maxResults": 5}`.
+By name: `{"name": "Cascade Roof", "maxResults": 5}`.
 - `licenseNumber` (exact), `name` (partial legal name). `licenseTypes` (18 codes such as `RGC` residential general, `RSC` residential specialty, `CGC1`, `CGC2`, `CSC1`, `CSC2`, `RLC`, `RHSC`, `OCHI`), `city`, `county`, `state`, `zipCodePrefix`, `endorsementKeyword`, `workersCompensationExempt` (`EXEMPT`, `NOT_EXEMPT`): list filters.
-- `maxResults`: default 100. **An input with no filter returns 100 statewide licenses and bills them**: always send `licenseNumber` or `name`. One license can produce several rows (one per license type and holder), each billed.
+- `maxResults`: default 100. **An input with no filter returns 100 statewide licenses and bills them**: always send `licenseNumber` or `name`. One number can produce several rows (one per license type and holder), each billed, and the same number can belong to someone else under another type, such as a home inspector (`OCHI`): check `licenseHolderName`.
+- `bondExpirationDate` **is not the bond's end date.** In the state's dataset it always repeats `licenseExpirationDate` (all 50,891 rows that had one on 2026-12-24). Report the bond company and amount, and leave this date out.
 
 Dataset row: `recordKey`, `licenseNumber`, `licenseTypeCode`, `licenseType`, `relatedLicenseNumber`, `relatedLicenseType`, `licenseHolderName`, `endorsement`, `licenseStatus` (`ACTIVE`), `licenseExpirationDate`, `originalRegistrationDate`, `address`, `city`, `state`, `zipCode`, `county`, `phoneNumber`, `faxNumber`, `responsibleManagingIndividual`, `workersCompensationExempt`, `bondCompany`, `bondAmount`, `bondExpirationDate`, `insuranceCompany`, `insuranceAmount`, `insuranceExpirationDate`, `sourceDatasetId`, `sourceUpdatedAt`, `sourceUrl` (dataset page), `scrapedAt`.
 
@@ -250,12 +251,14 @@ Input:
 ```json
 {"searchType": "license_number", "query": "85359", "maxResults": 1}
 ```
-By business: `{"searchType": "business_name", "query": "Doe River Construction", "maxResults": 5}`.
-- `searchType`: `business_name` (**default**), `license_number`, `individual_last_name` (+ `firstName`). A license number sent without `searchType: "license_number"` is searched as a business name.
+By business: `{"searchType": "business_name", "query": "Doe River Construction", "maxResults": 3}`.
+- `searchType`: `business_name` (**default**), `license_number`, `individual_last_name` (+ `firstName`). A license number sent without `searchType: "license_number"` is searched as a business name. A number search returns only the exact number.
+- **A business-name search matches any word of the name.** "Doe River Construction" found 16,670 records on 2026-12-24. The closest name came first in the test runs, and the rows after it were other companies, each billed. Send 3, and check the name in each row.
 - `query`: **default "Doe"**, billed when missing; always send.
-- `maxResults`: default 10, maximum 25; reads the first result page only (`sourceResultsTruncated` says when there were more).
+- `maxResults`: default 10, maximum 25; reads the first result page only (`sourceResultsTruncated` says when there were more). A name search with 25 can reach the run's time limit of 300 seconds: two test runs stopped at 19 and 21 rows, and the status message said so.
+- `monetaryLimitUsd` is null when the board shows no amount. When `publicModifiers` has the line "Monetary Limit - Value: UNLIMITED", report an unlimited monetary limit, not a missing one.
 
-Dataset row: `licenseeName`, `entityType`, `licenseNumber`, `licenseType`, `boardProgram`, `status`, `expirationDate`, `originalLicensureDate`, `appearsActiveAndUnexpired`, `classificationCodes[]` (for example `BC-A`), `monetaryLimitUsd`, `publicModifiers[]`, `city`, `state`, `postalCode`, `county`, `sourceRetrievedAt`, `checkedAt`, `searchType`, `searchQuery`, `sourceDetailUrl`, `detailAvailable`, `sourceUrl`, `sourceResultPosition`, `sourceResultCount`, `sourcePageRecordCount`, `sourceResultsTruncated`.
+Dataset row: `licenseeName`, `entityType`, `licenseNumber` (null on records such as "Application Expired"), `licenseType`, `boardProgram`, `status`, `expirationDate`, `originalLicensureDate`, `appearsActiveAndUnexpired`, `classificationCodes[]` (for example `BC-A`), `monetaryLimitUsd`, `publicModifiers[]`, `city`, `state`, `postalCode`, `county`, `sourceRetrievedAt`, `checkedAt`, `searchType`, `searchQuery`, `sourceDetailUrl`, `detailAvailable`, `sourceUrl`, `sourceResultPosition`, `sourceResultCount`, `sourcePageRecordCount`, `sourceResultsTruncated`.
 
 ---
 

@@ -22,7 +22,7 @@ Contracts: `../contractor-license-check/references/contractor-contracts.md` (Vir
 | Oregon | Construction Contractors Board, active licenses only | `oregon-ccb-contractor-directory-leads-scraper` | license number, name | bond, insurance, workers' comp; absent = not on the active list |
 | Tennessee | Commerce and Insurance, general contractors | `tennessee-contractor-license-lookup` | license number, business name, last name | monetary limit, "active and unexpired" check |
 | Texas | TDLR programs (electricians, air conditioning, elevators and others) | `tdlr-texas-scraper` | license number with program, business or owner name | USD 0.025 a record; discipline and violations |
-| Virginia | DPOR, all contractor classes and other professions | `virginia-dpor-professional-license-scraper` | license number, free-text name | no status field: use the expiry date |
+| Virginia | DPOR, all contractor classes and other professions | `virginia-dpor-professional-license-scraper` | license number, free-text name | status only on some records (such as REVOKED): use the expiry date too; at most 10 numbers per run |
 | Washington | L&I contractor registry and trade licenses | `washington-contractor-directory-leads-scraper` | registration or license number, UBI, name | bonds, insurance, workers' comp, violation flags; send `activeRegistrationOnly: false` |
 
 Not covered: every other state (for example New York, New Jersey, Pennsylvania, Georgia, Ohio, Utah), city and county contractor licenses, Massachusetts Home Improvement Contractor registrations, and trades the listed boards do not license. Say so plainly, name the board the user could check by hand when you know it from the user or the state's own site, and never route a request to another state's Actor.

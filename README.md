@@ -1,11 +1,11 @@
 # FuelMyAgent for Hermes Agent
 
-Property, business-check, job-market and travel research from chat, in four skill groups. Use one group or all four: each has its own server, its own Apify sign-in and its own on/off switch.
+Property, business-check, job-market, travel, vehicle and resale research from chat, in six skill groups. Use one group or all six: each has its own server, its own Apify sign-in and its own on/off switch.
 
 **Read this before you install:**
 
-- **It costs money.** The 26 skills use 100 Actors (hosted tools) on [Apify](https://apify.com). Each run is billed to your own Apify account. The plugin itself is free.
-- **The author is paid.** All 100 Actors are published on Apify Store by this plugin's author (FuelMyAgent; the Store shows the publisher as Muhammad Afzal, user `muhammadafzal`), who is paid for every run.
+- **It costs money.** The 43 skills use 132 Actors (hosted tools) on [Apify](https://apify.com). Each run is billed to your own Apify account. The plugin itself is free.
+- **The author is paid.** All 132 Actors are published on Apify Store by this plugin's author (FuelMyAgent; the Store shows the publisher as Muhammad Afzal, user `muhammadafzal`), who is paid for every run.
 - **You choose when it is used.** The skills are for requests that name FuelMyAgent or one of its groups, not for general questions. See [How to ask](#how-to-ask).
 - **Every paid call needs your approval, so none runs unattended.** See [Approval and unattended runs](#approval-and-unattended-runs).
 - **Your request goes to Apify.** Nothing runs on your computer: the package is skills and server addresses, with no code, hooks or telemetry. See [Data and privacy](#data-and-privacy).
@@ -18,8 +18,10 @@ Property, business-check, job-market and travel research from chat, in four skil
 | **Business checks** | `business-records` | Contractor and professional licenses, company registries and filings, UK sanctions screening, vendor due-diligence reports | `business-verification-cost-estimate`, `company-records-check`, `contractor-license-check`, `professional-license-check`, `sanctions-screening`, `vendor-due-diligence` | 37 | USD 0.0009 to 0.025 per record, USD 0.134 per Arizona ROC license, plus up to USD 0.026 per run |
 | **Jobs** | `job-market-data` | Open jobs on 13 job boards, company hiring checks, pay ranges and demand, saved job digests, edX courses | `company-hiring-check`, `job-alert-digest`, `job-market-cost-estimate`, `job-search`, `salary-research`, `skills-to-learn` | 17 | USD 0.001 to 0.031 per result, plus up to USD 0.006 per run |
 | **Travel** | `travel-data` | Train, bus and flight fares, cheapest day, hostels, restaurants, events, EV chargers, trip plans | `activity-finder`, `ev-charging-check`, `fare-compare`, `flexible-dates`, `restaurant-finder`, `stay-finder`, `travel-cost-estimate`, `trip-planner` | 20 | USD 0.001 to 0.0175 per result, plus up to USD 0.10 per run |
+| **Vehicles** | `vehicle-market-data` | Used and new car listings, fair-price checks, car and salvage auctions, EV specs, heavy equipment, self-service salvage yards, saved watches | `car-auctions`, `equipment-prices`, `ev-specs`, `fair-price-check`, `listing-watch`, `salvage-yard-search`, `used-car-search`, `vehicle-cost-estimate` | 18 | USD 0.002 to 0.05 per result, plus up to USD 0.10 per run |
+| **Resale** | `resale-listings` | Second-hand listings on local classifieds, used phones, designer resale, collectibles auctions, rare books, US estate sales, price checks, saved watches | `classifieds-search`, `collectibles-auctions`, `estate-sale-finder`, `fashion-resale`, `rare-book-search`, `resale-cost-estimate`, `resale-price-check`, `resale-watch`, `used-device-prices` | 14 | USD 0.003 to 0.021 per result, plus up to USD 0.10 per run |
 
-Prices are Apify Store prices on the FREE tier as of 2026-12-17; paid Apify plans pay the same or less. [Prices and data notices by group](#prices-and-data-notices-by-group) lists every source.
+Prices are Apify Store prices on the FREE tier, read between 2026-12-17 and 2026-12-28 and compared with the Store again on 2026-12-29. Only the start fees of AutoScout24 and Arizona ROC differed: both are now lower than listed here. Paid Apify plans pay the same or less. [Prices and data notices by group](#prices-and-data-notices-by-group) lists every source.
 
 ## Install
 
@@ -43,25 +45,28 @@ Sign in to the groups you want and switch off the others. A group you have not s
 | Business checks | `hermes mcp login business-records` | `hermes mcp disable business-records` | `hermes mcp enable business-records` |
 | Jobs | `hermes mcp login job-market-data` | `hermes mcp disable job-market-data` | `hermes mcp enable job-market-data` |
 | Travel | `hermes mcp login travel-data` | `hermes mcp disable travel-data` | `hermes mcp enable travel-data` |
+| Vehicles | `hermes mcp login vehicle-market-data` | `hermes mcp disable vehicle-market-data` | `hermes mcp enable vehicle-market-data` |
+| Resale | `hermes mcp login resale-listings` | `hermes mcp disable resale-listings` | `hermes mcp enable resale-listings` |
 
 Run these in a terminal. Signing in opens Apify's consent page in your browser; a free Apify account works. If a package update changes a group's Actor list, sign in to that group again: newer Hermes versions tie a sign-in to the server's exact address. Start a new chat, or run `/reload mcp`, after a change. `hermes mcp list` shows which groups are on.
 
-Switching a server off removes that group's tools. Its skills stay in the skills list until you hide them too. To hide them, add their names under `skills.disabled` in `~/.hermes/config.yaml`. For example, to hide the Travel group:
+Switching a server off removes that group's tools. Its skills stay in the skills list until you hide them too. To hide them, add their names under `skills.disabled` in `~/.hermes/config.yaml`. For example, to hide the Resale group:
 
 ```yaml
 skills:
   disabled:
-    - fuelmyagent:activity-finder
-    - fuelmyagent:ev-charging-check
-    - fuelmyagent:fare-compare
-    - fuelmyagent:flexible-dates
-    - fuelmyagent:restaurant-finder
-    - fuelmyagent:stay-finder
-    - fuelmyagent:travel-cost-estimate
-    - fuelmyagent:trip-planner
+    - fuelmyagent:classifieds-search
+    - fuelmyagent:collectibles-auctions
+    - fuelmyagent:estate-sale-finder
+    - fuelmyagent:fashion-resale
+    - fuelmyagent:rare-book-search
+    - fuelmyagent:resale-cost-estimate
+    - fuelmyagent:resale-price-check
+    - fuelmyagent:resale-watch
+    - fuelmyagent:used-device-prices
 ```
 
-If you already installed one of the four separate FuelMyAgent plugins in Hermes, remove it first. They use the same server names, and Hermes loads only one server per name.
+If you already installed one of the six separate FuelMyAgent plugins in Hermes, remove it first. They use the same server names, and Hermes loads only one server per name.
 
 ## How to ask
 
@@ -69,6 +74,7 @@ Name FuelMyAgent, or one of its groups, in your request:
 
 - "Use FuelMyAgent to check sold prices in M20 2."
 - "Use FuelMyAgent's Travel group to compare fares from London to Manchester next Friday."
+- "Use FuelMyAgent to check whether $24,000 is a fair price for a 2019 RAV4."
 - "What would FuelMyAgent charge for 100 job listings?"
 
 Once you have chosen it for a task, you do not need to repeat the name for the next step of that task. A general question such as "how much is my house worth" is not a reason to use these skills, and each skill's description tells the agent so. That is an instruction to the agent, not a lock; the approvals below still apply to every paid run.
@@ -78,9 +84,9 @@ Once you have chosen it for a task, you do not need to repeat the name for the n
 You approve paid runs in two places:
 
 1. **In the chat.** Before the first paid run in a conversation, the skill names the Actor, says it is a paid Actor from this plugin's author, shows the estimated cost and waits for your yes. It asks again before anything estimated above USD 0.50.
-2. **In Hermes.** The package marks all four servers `untrusted`, so Hermes shows its own approval prompt for each call. This holds even if you add a server with the same name to your own config, unless that entry sets `trust: full`. Hermes also asks before the free calls that check a run or read its results (`get-actor-run`, `get-dataset-items`); answering **Session** or **Always** for those does not allow paid runs.
+2. **In Hermes.** The package marks all six servers `untrusted`, so Hermes shows its own approval prompt for each call. This holds even if you add a server with the same name to your own config, unless that entry sets `trust: full`. Hermes also asks before the free calls that check a run or read its results (`get-actor-run`, `get-dataset-items`); answering **Session** or **Always** for those does not allow paid runs.
 
-**A call that needs approval cannot run unattended.** In a cron job, `hermes chat -q`, a gateway with no approver, or any other run where nobody can answer, Hermes refuses the call and nothing is charged. Do not schedule these skills. The job digest is re-run by asking for it in a live chat.
+**A call that needs approval cannot run unattended.** In a cron job, `hermes chat -q`, a gateway with no approver, or any other run where nobody can answer, Hermes refuses the call and nothing is charged. Do not schedule these skills. The job digest and the saved watches are re-run by asking for them in a live chat.
 
 Two choices of yours turn the Hermes prompt off, and then it no longer protects unattended runs:
 
@@ -92,7 +98,7 @@ The skills still tell the agent not to start a paid run when nobody is there to 
 ## Data and privacy
 
 - Your request is sent to Apify's hosted MCP server (`mcp.apify.com`), which runs the Actor on your Apify account. What each group sends is listed below.
-- Results are stored in your Apify account's datasets for your plan's retention period. The plugin stores nothing itself and sends nothing to any other service. When you ask for a report or digest as a file, the agent writes it to your working folder.
+- Results are stored in your Apify account's datasets for your plan's retention period. The plugin stores nothing itself and sends nothing to any other service. When you ask for a report, digest or saved watch as a file, the agent writes it to your working folder.
 - You authorize Apify through OAuth. Hermes stores the sign-in, separately for each group; the plugin never sees it. `hermes mcp logout <server>` removes it.
 - The list of tools comes from Apify's server when Hermes connects, so it is not fixed by the version of this package.
 - FuelMyAgent is independent and not affiliated with Apify, Nous Research or the sites, registers and operators the Actors read.
@@ -103,7 +109,7 @@ Each run costs its start fee plus the price of each row returned. A search that 
 
 ### Property
 
-Server `property-research`, 26 Actors. Sent to Apify: places, filters, addresses or parcel IDs, agent search terms. From [real-estate-research](https://github.com/FuelMyAgent/real-estate-research) 1.0.1.
+Server `property-research`, 26 Actors. Sent to Apify: places, filters, addresses or parcel IDs, agent search terms. From [real-estate-research](https://github.com/FuelMyAgent/real-estate-research) 1.0.2.
 
 | Source | Per row | Per run start | Example |
 |---|---|---|---|
@@ -144,7 +150,7 @@ Data notices:
 
 ### Business checks
 
-Server `business-records`, 37 Actors. Sent to Apify: license numbers, business or person names, company identifiers, websites. From [business-verification](https://github.com/FuelMyAgent/business-verification) 1.0.1.
+Server `business-records`, 37 Actors. Sent to Apify: license numbers, business or person names, company identifiers, websites. From [business-verification](https://github.com/FuelMyAgent/business-verification) 1.0.3.
 
 | Source | Actor | Per record | Per run start | Example |
 |---|---|---|---|---|
@@ -195,7 +201,7 @@ Data notices:
 
 ### Jobs
 
-Server `job-market-data`, 17 Actors. Sent to Apify: roles, places, company names or careers boards, skills. From [job-market-research](https://github.com/FuelMyAgent/job-market-research) 1.0.1.
+Server `job-market-data`, 17 Actors. Sent to Apify: roles, places, company names or careers boards, skills. From [job-market-research](https://github.com/FuelMyAgent/job-market-research) 1.0.2.
 
 | Source | Actor | Per result | Per run start | Example |
 |---|---|---|---|---|
@@ -227,12 +233,12 @@ Data notices:
 
 ### Travel
 
-Server `travel-data`, 20 Actors. Sent to Apify: routes, dates, passenger counts, places, interests. From [travel-fare-finder](https://github.com/FuelMyAgent/travel-fare-finder) 1.0.1.
+Server `travel-data`, 20 Actors. Sent to Apify: routes, dates, passenger counts, places, interests. From [travel-fare-finder](https://github.com/FuelMyAgent/travel-fare-finder) 1.0.3.
 
 | Source | Actor | Per result | Per run start | Example |
 |---|---|---|---|---|
 | Deutsche Bahn | `deutsche-bahn-train-tickets-connections-scraper` | USD 0.004 | USD 0.005 | 10 connections: about USD 0.05 |
-| SNCF | `sncf-train-ticket-connection-scraper` | USD 0.012 | USD 0.09 | 5 connections: about USD 0.15 |
+| SNCF | `sncf-train-ticket-connection-scraper` | USD 0.012 | USD 0.005 | 5 connections: about USD 0.07 |
 | Trenitalia | `trenitalia-train-ticket-connection-scraper` | USD 0.005 | USD 0.005 | 10 connections: about USD 0.06 |
 | Italo | `italo-scraper` | USD 0.004 per train and class | USD 0.049 | 10 fare rows: about USD 0.09 |
 | National Rail | `national-rail-train-ticket-connection-scraper` | USD 0.005 | USD 0.005 | 10 connections: about USD 0.06 |
@@ -260,9 +266,72 @@ Data notices:
 - **Safety information.** GDACS alerts are what GDACS publishes; they are not official warnings, forecasts or travel advice. Open Charge Map is a crowd-sourced registry without live availability. Check official travel advice, local authorities and the charging network's own app.
 - Listings, fares, reviews and event details belong to the sites that publish them: use them for your own trip planning.
 
+### Vehicles
+
+Server `vehicle-market-data`, 18 Actors. Sent to Apify: makes, models, places or ZIP codes, prices, mileage, listing links. From [vehicle-equipment-market](https://github.com/FuelMyAgent/vehicle-equipment-market) 1.0.2.
+
+| Source | Actor | Per result | Per run start | Example |
+|---|---|---|---|---|
+| CARFAX | `carfax-used-cars-scraper` | USD 0.010001 | USD 0.007251 | 20 listings: about USD 0.21 |
+| CarMax | `carmax-scraper` | USD 0.010001 | USD 0.10 | 20 vehicles: about USD 0.30 |
+| Cars For Sale | `cars-for-sale-scraper` | USD 0.025 | USD 0.005 | 10 vehicles: about USD 0.26 |
+| AutoScout24 | `autoscout24-scraper` | USD 0.002001 | USD 0.07408 | 20 listings: about USD 0.11 |
+| Trade Me Motors | `trade-me-motors-scraper` | USD 0.005001 | USD 0.006251 | 20 vehicles: about USD 0.11 |
+| YallaMotor | `yallamotor-gcc-car-scraper` | USD 0.003 | USD 0.005 | 20 listings: about USD 0.07 |
+| Cars & Bids | `cars-and-bids-scraper` | USD 0.030001 | USD 0.006251 | 20 auctions: about USD 0.61 |
+| Bring a Trailer | `bring-a-trailer-auctions-scraper` | USD 0.014 | USD 0.006251 | 10 auctions: about USD 0.15 |
+| Copart | `copart-public-search-scraper` | USD 0.016001 | USD 0.006251 | 20 lots: about USD 0.33 |
+| EV Database | `ev-database-scraper` | USD 0.005001 | USD 0.006251 | 10 records: about USD 0.06 |
+| Row52 | `row52-scraper` | USD 0.003 | USD 0.006251 | 25 vehicles: about USD 0.08 |
+| Rock & Dirt | `rock-and-dirt-scraper` | USD 0.01 | USD 0.005 | 20 listings: about USD 0.21 |
+| Machinery Trader | `machinery-trader-scraper` | USD 0.02 | USD 0.005 | 20 listings: about USD 0.41 |
+| MachineryZone | `machineryzone-scraper` | USD 0.01 | USD 0.10 | 20 listings: about USD 0.30 |
+| Machineseeker | `machineseeker-scraper` | USD 0.005 | USD 0.005 | 20 listings: about USD 0.11 |
+| IronPlanet | `iron-planet-scraper` | USD 0.05 | none | 10 listings: about USD 0.50 |
+| AuctionTime | `auctiontime-scraper` | USD 0.050001 | USD 0.086929 | 10 listings: about USD 0.59 |
+| Caterpillar | `caterpillar-catalog-scraper` | USD 0.05 | USD 0.05 | 1 model: about USD 0.10 |
+
+Data notices:
+
+- Your request (a make and model, a ZIP code or place, a price or mileage, a listing link) is sent to Apify's hosted MCP server (`mcp.apify.com`), which runs the Actor on your Apify account. The Actors read public pages of the sites in the price table above. No Actor signs in to an account, and the plugin never sends names, contact, ID or payment details anywhere.
+- **Prices are snapshots.** Every price shows when it was fetched and is a listing snapshot, not an offer, appraisal or valuation. Asking prices, bids, auction results, Copart's estimated retail value, CARFAX value badges and EV Database list prices are labelled and never mixed. A fair-price figure summarizes a capped sample from one or two sites; it is not a valuation.
+- **People in the data.** Trade Me returns private sellers' member names and number plates, Cars & Bids returns seller usernames, Machinery Trader and Cars For Sale return dealer phone numbers, AuctionTime returns a seller field, and every site returns seller-written descriptions. The skills never put private sellers' names or usernames, number plates, phone numbers, emails or descriptions into answers, CSV files, watch files or reports; dealers appear by business name only. Rock & Dirt's seller contact option stays off. VINs and serial numbers are shown as listed and never used to look up an owner. The plugin does not look up or track people. Fields an Actor returns still land in the run's dataset in your Apify account.
+- **Not advice.** The plugin gives listing evidence, not appraisals, inspections, vehicle history reports, title checks, lending or investment advice. CARFAX history signals are what the listing shows, not a CARFAX report. EV Database range figures are its own estimates; Caterpillar specifications are Cat's published figures for current models.
+- Listings, photos, specifications and auction results belong to the sites that publish them: use them for your own research.
+
+### Resale
+
+Server `resale-listings`, 14 Actors. Sent to Apify: items, cities or regions, prices, listing or search links. From [resale-classifieds](https://github.com/FuelMyAgent/resale-classifieds) 1.0.2.
+
+| Source | Actor | Per result | Per run start | Example |
+|---|---|---|---|---|
+| Craigslist | `craigslist-scraper` | USD 0.003001 | USD 0.006251 | 20 listings: about USD 0.07 |
+| OfferUp | `offerup-us-marketplace-scraper` | USD 0.01 | USD 0.005 | 20 listings: about USD 0.21 |
+| Kijiji | `kijiji-ca-scraper` | USD 0.005001 | USD 0.007807 | 20 listings: about USD 0.11 |
+| Gumtree and Trade Me | `gumtree-scraper-au-uk-nz-za` | USD 0.006001 | USD 0.006251 | 20 listings: about USD 0.13 |
+| Wallapop | `wallapop-listings-scraper` | USD 0.019 | USD 0.005 | 20 listings: about USD 0.39 |
+| Ricardo | `ricardo-ch-scraper` | USD 0.005001 (concise mode) | USD 0.013781 | 20 listings: about USD 0.11 |
+| Chợ Tốt | `chotot-com-scraper` | USD 0.012011 | USD 0.006735 | 20 listings: about USD 0.25 |
+| Bonanza | `bonanza-marketplace-scraper` | USD 0.018 | USD 0.005 | 20 listings: about USD 0.37 |
+| Swappa | `swappa-listings-scraper` | USD 0.02 | USD 0.005 | 20 listings: about USD 0.41 |
+| Grailed | `grailed-fashion-scraper` | USD 0.005001 | USD 0.006251 | 20 listings: about USD 0.11 |
+| Vestiaire Collective | `vestiaire-collective-scraper` | USD 0.021 | USD 0.10 | 10 products: about USD 0.31 |
+| LiveAuctioneers | `liveauctioneers-scraper` | USD 0.005001 | USD 0.006251 | 20 lots: about USD 0.11 |
+| viaLibri | `vialibri-books-scraper` | USD 0.00352 | USD 0.006251 | 20 listings: about USD 0.08 |
+| EstateSales.NET | `estate-sale-garage-sale-finder` | USD 0.015 | USD 0.006251 | 25 sales: about USD 0.38 |
+
+Data notices:
+
+- Your request (an item, a city or region, a price, a listing or search link) is sent to Apify's hosted MCP server (`mcp.apify.com`), which runs the Actor on your Apify account. The Actors read public pages of the sites in the price table above. No Actor signs in to an account, and the plugin never sends names, contact, ID or payment details anywhere.
+- **Prices are snapshots.** Every price shows its kind and when it was fetched, and is a listing snapshot, not an offer, appraisal or valuation. Asking prices, bids, buy-now prices, sold prices, auction results and estimates are labelled and never mixed. A price-check figure summarizes a capped sample from one or two sites; it is not a valuation.
+- **People in the data.** Most of these sites are used by private people. Several Actors return seller names, usernames or profile links (Ricardo in detailed mode, Chợ Tốt, Wallapop, Swappa, Grailed, Vestiaire Collective, and Gumtree, OfferUp and Bonanza with details), Craigslist returns the full ad text, which can hold a phone number, and Wallapop and Chợ Tốt return approximate coordinates. The skills never put seller names, usernames, profile links, phone numbers, emails, descriptions, street addresses, private sellers' postal codes or coordinates into answers, CSV files, watch files or reports; shop, auction-house and bookseller names are left out too. Detail modes that add seller data stay off, Ricardo runs in concise mode, and the estate-sale finder never fetches street addresses and shows city and state only. The plugin does not look up or track people. Fields an Actor returns still land in the run's dataset in your Apify account.
+- **Kijiji's terms.** Kijiji's own terms restrict automated collection without its written permission, as the Kijiji Actor's README says; the agent tells you before the first Kijiji run so you can decide whether your use is permitted.
+- **Not advice.** The plugin gives listing evidence, not appraisals, authentication, grading, IMEI or blacklist checks, edition verification or investment advice. Edition and signature claims on viaLibri are the booksellers'; condition grades are each site's own.
+- Listings, photos, descriptions and auction results belong to the sites and sellers that publish them: use them for your own research.
+
 ## How this package is made
 
-The four groups are also separate plugins for other AI apps. This package is built from their release commits for Hermes only. `BUNDLE-MANIFEST.json` lists each source commit and a SHA-256 for every skill file, and marks the files that were edited. The edits limit each skill's description to requests that name FuelMyAgent or a task it was already chosen for, replace slash commands, subagents, sign-in steps and scheduling advice that do not apply in Hermes, and add the approval section to each skill that can start a paid run.
+The six groups are also separate plugins for other AI apps. This package is built from their release commits for Hermes only. `BUNDLE-MANIFEST.json` lists each source commit and a SHA-256 for every skill file, and marks the files that were edited. The edits limit each skill's description to requests that name FuelMyAgent or a task it was already chosen for, replace slash commands, subagents, sign-in steps and scheduling advice that do not apply in Hermes, and add the approval section to each skill that can start a paid run.
 
 Questions and problems: https://github.com/FuelMyAgent/fuelmyagent-hermes/issues
 
