@@ -1,6 +1,6 @@
 {
   "name": "fuelmyagent",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "groups": [
     {
       "group": "property",
@@ -606,6 +606,384 @@
         {
           "path": "skills/used-device-prices/references/swappa-contract.md",
           "sha256": "f01986a5482024192c2760c595fd583882bb89eb180497bf3f9ef8f352bd86fb"
+        }
+      ]
+    },
+    {
+      "group": "finance",
+      "server": "market-data",
+      "skills": [
+        "economic-data",
+        "finance-cost-estimate",
+        "fund-research",
+        "institutional-holdings",
+        "market-news",
+        "market-quotes"
+      ],
+      "source": "https://github.com/FuelMyAgent/finance-markets-data",
+      "source_version": "1.0.0",
+      "source_commit": "4f1e3d551b7a852fadd5c8ea4075a2d0667e8aa7",
+      "files": [
+        {
+          "path": "skills/economic-data/SKILL.md",
+          "sha256": "7d9d09b77b4504f5e71892b0e6e34903714dfcabdb5dada68ecec9e74bffd6ed",
+          "edited": true,
+          "source_sha256": "ffaf1188acd308f0d1c9789af4bb5f8dff831fc46b51e45ce1d4a5abefa1c589"
+        },
+        {
+          "path": "skills/economic-data/references/economic-contracts.md",
+          "sha256": "4016b81df9e1876dcb2e3716dcb556f3f0f64fa987b633c6e5b25030da8d894a"
+        },
+        {
+          "path": "skills/finance-cost-estimate/SKILL.md",
+          "sha256": "b91a6479c05242dc8cc4fcb882258ffb8f29e39fdc509597270b959b20a15595",
+          "edited": true,
+          "source_sha256": "37a34680a4fa54bef6f4fd2b2ca2dc84b9da6b2641b0d0ed2ca6b35db61aa37f"
+        },
+        {
+          "path": "skills/fund-research/SKILL.md",
+          "sha256": "d4372423c06902b847da56372eb96a1e89c1050be177ba61be410170ebaabe09",
+          "edited": true,
+          "source_sha256": "d4f333bc02d719e5c2a9d48b18b43d791b488c42eab85ad34918643d49cbd0bb"
+        },
+        {
+          "path": "skills/fund-research/references/morningstar-contract.md",
+          "sha256": "d02f575eacd7ff4e89b9e339229de11b962397d1b50c4f4d93e51ed6399dfbcf"
+        },
+        {
+          "path": "skills/institutional-holdings/SKILL.md",
+          "sha256": "3d3755dbd361d1ecc0c947909aaa08010ea0309500c347891deced5522444039",
+          "edited": true,
+          "source_sha256": "cf6c9960eb228a55a44e3359b011f3b08ff7f812ecdef55b1c3ec6fb47c37742"
+        },
+        {
+          "path": "skills/institutional-holdings/references/sec-13f-contract.md",
+          "sha256": "2b8a40eb625d46135213dd89cbd4bf38e1dad4ae7a6d87c625d06b81cc8b0d38"
+        },
+        {
+          "path": "skills/market-news/SKILL.md",
+          "sha256": "2ec9e86bf785d9c23e457cf2a3ee8c2ab0927c06026ba939615cf822848ca67e",
+          "edited": true,
+          "source_sha256": "3cfca73abd046c68051b021086d690f6b5e935b6d4ee955a88f1f361bee3ab20"
+        },
+        {
+          "path": "skills/market-news/references/news-contracts.md",
+          "sha256": "f22b32c0504959691fa8da35d63c7f6e5fa78d801372e1eb87e22e7f9f0fe8d5"
+        },
+        {
+          "path": "skills/market-quotes/SKILL.md",
+          "sha256": "ef23a3b0bcd393a619148c94e5f03bd9ba36c70c28be75bbc29612918ae22168",
+          "edited": true,
+          "source_sha256": "1a6b5fd971ddbed293c97ae249b4feeede3de76a1199456b0af6fd737154ce2a"
+        },
+        {
+          "path": "skills/market-quotes/references/finance-rules.md",
+          "sha256": "c13581f2053d33683c33741e2573323d36ee9e0373b45f63c590e89ef12cc398"
+        },
+        {
+          "path": "skills/market-quotes/references/output-format.md",
+          "sha256": "6eb58a510c9b482abe0abd39a7d6fe77b663d4fa1aa2be5f0a7dba2aa2b35ed5"
+        },
+        {
+          "path": "skills/market-quotes/references/price-table.md",
+          "sha256": "fcf65e66fe67e6d579ca6a7659c535ad0b04ef96c5931ec0f36e412403f1a125"
+        },
+        {
+          "path": "skills/market-quotes/references/quotes-contracts.md",
+          "sha256": "fd1216621abdfaa368b1065c587dca6b3878b3b3cabd26158737598d9bb9e17b"
+        },
+        {
+          "path": "skills/market-quotes/references/source-routing.md",
+          "sha256": "220149bc5051b055fd210b6e52029210d179dd2191ad918abc01b0b1fd3f9319"
+        }
+      ]
+    },
+    {
+      "group": "software",
+      "server": "software-market-data",
+      "skills": [
+        "app-review-analysis",
+        "app-store-research",
+        "developer-questions",
+        "github-repo-search",
+        "software-alternatives",
+        "software-research-cost-estimate",
+        "tech-news"
+      ],
+      "source": "https://github.com/FuelMyAgent/software-market-research",
+      "source_version": "1.0.0",
+      "source_commit": "36fdebdd30a14b9456600e483a03b9b96a6e9488",
+      "files": [
+        {
+          "path": "skills/app-review-analysis/SKILL.md",
+          "sha256": "5a349fc68b183b2dde5529323eef058926ecf09383ee583b423650c9c815917d",
+          "edited": true,
+          "source_sha256": "716f90b484a4bc9d8c59c6e4e35549c91afb7f80de7cbb329687a84c73119d21"
+        },
+        {
+          "path": "skills/app-review-analysis/references/price-table.md",
+          "sha256": "c8475f4307838ec6646981571e0998d2048a53a8958127f22a0c1df572cc7f61"
+        },
+        {
+          "path": "skills/app-review-analysis/references/result-format.md",
+          "sha256": "0e1ee4b1d5264470dcb93b2d73bfb2130bd69320471a260019c85c6d447e82b0"
+        },
+        {
+          "path": "skills/app-review-analysis/references/review-contracts.md",
+          "sha256": "01b0c34c951b5cf03ccedfde79934129c4b44cd68b267c837671da1aac1fe2e1"
+        },
+        {
+          "path": "skills/app-review-analysis/references/review-method.md",
+          "sha256": "29fb9e3829a9943ebf3ab487eaeeaff5a92ab1a78079bfbb030687f21a9b3457"
+        },
+        {
+          "path": "skills/app-review-analysis/references/software-rules.md",
+          "sha256": "fc7865274d99e0331bcf4c453997e0018860aaa33341160c8213739533a5fc84"
+        },
+        {
+          "path": "skills/app-review-analysis/references/source-routing.md",
+          "sha256": "062df44cb0c540f7034422d5e6999b5219d2995b705225836cccc98c6952eb6b"
+        },
+        {
+          "path": "skills/app-store-research/SKILL.md",
+          "sha256": "378d80b0934a4c94a399aa2344ed7108a7d4f91524668537f3b8fe6d8d8c072d",
+          "edited": true,
+          "source_sha256": "6b87e7b7704089b6f2d92af9df5fa0a183f9a446de25a1021af045bb7448ec41"
+        },
+        {
+          "path": "skills/app-store-research/references/app-store-contract.md",
+          "sha256": "b1d2e5450e0597c6a0fd7270d180604e18cc8b5ffb24f35dfb50dc985ed554d8"
+        },
+        {
+          "path": "skills/developer-questions/SKILL.md",
+          "sha256": "3f54321f0bf701a1e30bd6223691dd4de8bb23a11d48cfe29cf8d15cc2abb8c6",
+          "edited": true,
+          "source_sha256": "2605661ba843614ef2400ed039f1eddc54124bf57bf6fdbcc55efc669c2a996a"
+        },
+        {
+          "path": "skills/developer-questions/references/developer-contracts.md",
+          "sha256": "db9c589d0788b50bff942a8ea8343b9a5123d62bc5c64e0c094bedb55b803208"
+        },
+        {
+          "path": "skills/github-repo-search/SKILL.md",
+          "sha256": "fecb25022eace9c8c7fa57df93ee8a716db6a9ae05f006461d2a901ceab673ab",
+          "edited": true,
+          "source_sha256": "d071ad07d2bd5b1859f801a89566f213f37558d077cb50d564221b4defa5b255"
+        },
+        {
+          "path": "skills/github-repo-search/references/github-contract.md",
+          "sha256": "82efe2a32931e1ff8292a93804031bd6779487c4da2ce5480a3f020d2ad205a1"
+        },
+        {
+          "path": "skills/software-alternatives/SKILL.md",
+          "sha256": "1b56624580669ff12fd9a4ccb911d2399dba6aef0903b2e1be3394c4b0a173ff",
+          "edited": true,
+          "source_sha256": "7367bc13d1b61a12943ef2659cf5235627b77683b9f861d8425d700bdc8c197f"
+        },
+        {
+          "path": "skills/software-alternatives/references/alternativeto-contract.md",
+          "sha256": "ed2f0d556f7da3f710daccc8da63e0b870e98f19b7c3a910459368034b562ec6"
+        },
+        {
+          "path": "skills/software-research-cost-estimate/SKILL.md",
+          "sha256": "f766f83791e5427ab48d7f4640c0473279c60d1270719c6acfda6a0e962ed068",
+          "edited": true,
+          "source_sha256": "57ceaa5a816392b8b61391e7f407cfb9de42fccdf0523c81c684ab5bf7542337"
+        },
+        {
+          "path": "skills/tech-news/SKILL.md",
+          "sha256": "37acf600457db23b2842009baf1f721d465da2fe572a666850fd647d9910717d",
+          "edited": true,
+          "source_sha256": "ffaaca2b623ab054d488e24066744dc67ea736f3711ee66d06936c24a17397fb"
+        },
+        {
+          "path": "skills/tech-news/references/tech-news-contracts.md",
+          "sha256": "ea57f30bfd118223fa6b38acd7a78fca08c90aae00cf02395a8901d981b539e2"
+        }
+      ]
+    },
+    {
+      "group": "prospecting",
+      "server": "prospecting-data",
+      "skills": [
+        "agency-finder",
+        "agency-review-analysis",
+        "disposable-email-check",
+        "lead-enrichment",
+        "linkedin-lookup",
+        "prospecting-cost-estimate"
+      ],
+      "source": "https://github.com/FuelMyAgent/b2b-prospecting",
+      "source_version": "1.0.0",
+      "source_commit": "f759e006c3c1c99a1a04324ba9414a9a60dda1bc",
+      "files": [
+        {
+          "path": "skills/agency-finder/SKILL.md",
+          "sha256": "2eb37656a558873db565cc9f10e6c69e76408f3bb3dd49b1e9548e0d8d73cfde",
+          "edited": true,
+          "source_sha256": "01de108294dd94eded62d4bef29102a88644d5cd71c3c7ef0fd8caf1b386423c"
+        },
+        {
+          "path": "skills/agency-finder/references/clutch-contract.md",
+          "sha256": "963cb7c1f4343013be88d545b65a0d52246b7fa9abd2b4644e33eebfe7780c2f"
+        },
+        {
+          "path": "skills/agency-review-analysis/SKILL.md",
+          "sha256": "142e93032d13b1f5723e5e46e796d9327e9094e282cc7e4a94369bd9798c275b",
+          "edited": true,
+          "source_sha256": "016763e92bae590cef1f4e84dbc33754007d6ff06e3061bcfab99a799ab1c57f"
+        },
+        {
+          "path": "skills/agency-review-analysis/references/review-analysis-contract.md",
+          "sha256": "dc6fe49549f87de3e3e88397ea4cdc55c38910ab25ce89dd40b354a85250a1d9"
+        },
+        {
+          "path": "skills/disposable-email-check/SKILL.md",
+          "sha256": "773587c4fb47e9dc7a96a6775594b319d6f3632119c5ada420a0eca86bef608a",
+          "edited": true,
+          "source_sha256": "fc8c5e6a688a0cefd5d5279f654b429b1563eb9b91271482ee1ae2e258e74a70"
+        },
+        {
+          "path": "skills/disposable-email-check/references/email-domain-contract.md",
+          "sha256": "eef116739c043b9afbf1307252f0fe94e6bca9103b9c5ca9e8ab2b7187a50eab"
+        },
+        {
+          "path": "skills/lead-enrichment/SKILL.md",
+          "sha256": "22cf8a28b5cfc2e929842b716db98d810b30cfb0da1209a33974a1320e59a904",
+          "edited": true,
+          "source_sha256": "baf031a7ccad83a05d15327e161e3b3c8108184e99abf50d17f721effcc26f58"
+        },
+        {
+          "path": "skills/lead-enrichment/references/enrichment-contract.md",
+          "sha256": "d339a2c8d312a669f3e07c62c68dd04496d316d941eaef3c3f28cac5c90c22af"
+        },
+        {
+          "path": "skills/linkedin-lookup/SKILL.md",
+          "sha256": "edc3711bc25cf98411808bb581e0544c47fb83db765be74a59b4c41094635f43",
+          "edited": true,
+          "source_sha256": "59af8946bfd1e863fb68ed240cf8f420534f2325f7e81ce14d5cf25fa520cee0"
+        },
+        {
+          "path": "skills/linkedin-lookup/references/linkedin-contracts.md",
+          "sha256": "9d32b9189f83e41a2c2f627d8bb9317a66ccc89fe3400d09a23f6c122ee1ef5b"
+        },
+        {
+          "path": "skills/linkedin-lookup/references/people-rules.md",
+          "sha256": "3c79f38e06dbbacf91014927242dcce62a26e2c33b9164cace1e34b3448fa01b"
+        },
+        {
+          "path": "skills/linkedin-lookup/references/price-table.md",
+          "sha256": "59be4e6803d0bc0bc56cd01853074e320a27dc9e8e63646b798c399f6e1b1f26"
+        },
+        {
+          "path": "skills/linkedin-lookup/references/prospect-format.md",
+          "sha256": "c8fccff6fb81bf7ecedf334b861a9bb41d48daf6413c1a66abb6dc713acf843c"
+        },
+        {
+          "path": "skills/prospecting-cost-estimate/SKILL.md",
+          "sha256": "5e3c4fa82664aa6d1d5c62c1b1861c935e013c95ae8e3267806a707780d7d528",
+          "edited": true,
+          "source_sha256": "793ccee222d1de101aa78e988d2f1663f964f356ce7138749988593e59231ae2"
+        }
+      ]
+    },
+    {
+      "group": "scholarly",
+      "server": "scholarly-data",
+      "skills": [
+        "citation-check",
+        "gene-target-research",
+        "literature-review",
+        "nasa-report-search",
+        "open-access-books",
+        "paper-search",
+        "scholarly-cost-estimate"
+      ],
+      "source": "https://github.com/FuelMyAgent/scholarly-research",
+      "source_version": "1.0.0",
+      "source_commit": "6e2e9d9546d3aeb85b293d68d034ede04c292f84",
+      "files": [
+        {
+          "path": "skills/citation-check/SKILL.md",
+          "sha256": "d84a3e65f44752fda565584466ce08c2d3732dad991bfffc7f30c5994c3e9d20",
+          "edited": true,
+          "source_sha256": "570516cfd4c127df242b71fff808430ceadafbf8d2e82765e2e17ece0e5048bc"
+        },
+        {
+          "path": "skills/citation-check/references/opencitations-contract.md",
+          "sha256": "81df7e695f64d5ab7defe1aa4dc2e20141c10f1b00bd75957665171f8adcf41a"
+        },
+        {
+          "path": "skills/gene-target-research/SKILL.md",
+          "sha256": "08e7c3e4214dd102f4983ea9704eeecd9697c43d21c7ea6a189ca40d3b8f6119",
+          "edited": true,
+          "source_sha256": "c49aea04e99fbeb58fa500fcc4a5f9e9c93c958c6c84e55fced98130707eb88c"
+        },
+        {
+          "path": "skills/gene-target-research/references/gene-contracts.md",
+          "sha256": "02dea5caa76b2d7da0e2ac76b12e1410291e9c13e6ec07bf5f2c365816db902e"
+        },
+        {
+          "path": "skills/literature-review/SKILL.md",
+          "sha256": "d49d60bb307d403704ee0654017f0eb54122313543047309a16c6536d08b3a9f",
+          "edited": true,
+          "source_sha256": "262862041c2e20f782be44457c10fd46410b450570fbaf119bebce90d5eb3c02"
+        },
+        {
+          "path": "skills/literature-review/references/review-method.md",
+          "sha256": "842cf8ae89d6020a962df0c1e431e20ba35ff5bbf994c48cd9372c0b1a549293"
+        },
+        {
+          "path": "skills/nasa-report-search/SKILL.md",
+          "sha256": "232d77c15e882680dd6f0707b2c604a3cf06f59e85c6b6f74b08f3a019e8a1ca",
+          "edited": true,
+          "source_sha256": "0665d610e9271578be12bbd75cd309bbcfe083eefeea78c4d3c675744af55843"
+        },
+        {
+          "path": "skills/nasa-report-search/references/ntrs-contract.md",
+          "sha256": "3156b3180956c223a44dea1b1dca2f5a13c7eb86c520f0dd8841a066f0ae0971"
+        },
+        {
+          "path": "skills/open-access-books/SKILL.md",
+          "sha256": "b983d2cf463a10a3d57718c4a388e5df1108e983435f00c8d142bb1f51863691",
+          "edited": true,
+          "source_sha256": "f1a344a332accda5eabd9eb4ef52a52ba55f04685c9e87a11e375dd2171c4f85"
+        },
+        {
+          "path": "skills/open-access-books/references/doab-contract.md",
+          "sha256": "b27def1bf38c8e5d85c00044f6a5bb23f83072d974ea7180b88b28f828df66c9"
+        },
+        {
+          "path": "skills/paper-search/SKILL.md",
+          "sha256": "21d14c28bfe5c2d53c4a48ef97064b0d7f83b9e57b8209f10cfec108842b3b5c",
+          "edited": true,
+          "source_sha256": "d8576ea524dc5120c5c59ab01bd4800d86f3258806caa77789c18a5a2df3397a"
+        },
+        {
+          "path": "skills/paper-search/references/citation-rules.md",
+          "sha256": "ad682fef61bbf4e91c5136342da1be466e86e9a9da961f2b29604ecba391b20e"
+        },
+        {
+          "path": "skills/paper-search/references/paper-contracts.md",
+          "sha256": "bd8d15e15c515c8ae2c456ad42913f0d374e110caa8b86437b8581448e2b52df"
+        },
+        {
+          "path": "skills/paper-search/references/price-table.md",
+          "sha256": "738ade3d75478b4b6dbac9bde74b22338900faf2232cf020eafd5176510af178"
+        },
+        {
+          "path": "skills/paper-search/references/record-format.md",
+          "sha256": "46547a4082aa692c98fc5ed8b0a9ae465aebd91dd2d57ef79df383dc38ee2e35"
+        },
+        {
+          "path": "skills/paper-search/references/source-routing.md",
+          "sha256": "dda4f2dea67de2cf22a8cdc61008885a87b5013809d0a9f745ec6181f96debf8"
+        },
+        {
+          "path": "skills/scholarly-cost-estimate/SKILL.md",
+          "sha256": "b048838eb0962d002f251937ef6d0dcc5ad69703b61e8eed4293bd4f235f2114",
+          "edited": true,
+          "source_sha256": "734c3888ecdcd4ad8314c999f91a975686f162062375c322a8f8a3e2e6b8cf34"
         }
       ]
     }

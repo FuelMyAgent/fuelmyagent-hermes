@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fuelmyagent",
-  "version": "1.1.0",
-  "description": "Property, business-check, job-market, travel, vehicle and resale research for Hermes Agent in six skill groups you switch on separately. 43 skills use 132 paid Actors on your own Apify account; the plugin's author publishes them and is paid for each run. The skills are for requests that name FuelMyAgent or one of its groups. Every paid call needs your approval, so none runs unattended.",
+  "version": "1.2.0",
+  "description": "Property, business-check, job-market, travel, vehicle, resale, finance, software, B2B prospecting and scholarly research for Hermes Agent in ten skill groups you switch on separately. 69 skills use 164 paid Actors on your own Apify account; the plugin's author publishes them and is paid for each run. The skills are for requests that name FuelMyAgent or one of its groups. Every paid call needs your approval, so none runs unattended.",
   "author": {
     "name": "FuelMyAgent",
     "email": "info@fuelmyagent.com",
@@ -25,6 +25,13 @@
     "heavy equipment",
     "second-hand",
     "price comparison",
+    "stock quotes",
+    "economic data",
+    "app reviews",
+    "software alternatives",
+    "lead enrichment",
+    "academic papers",
+    "literature review",
     "apify"
   ],
   "extensions": {
@@ -46,6 +53,18 @@
           "trust": "untrusted"
         },
         "resale-listings": {
+          "trust": "untrusted"
+        },
+        "market-data": {
+          "trust": "untrusted"
+        },
+        "software-market-data": {
+          "trust": "untrusted"
+        },
+        "prospecting-data": {
+          "trust": "untrusted"
+        },
+        "scholarly-data": {
           "trust": "untrusted"
         }
       }

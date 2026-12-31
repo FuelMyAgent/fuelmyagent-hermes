@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 (2026-12-31)
+
+Four new groups, so the package now has 69 skills and 164 Actors in ten groups.
+
+- New group Finance: 6 skills and 9 Actors from finance-markets-data 1.0.0 (`4f1e3d5`), server `market-data`. Quotes and price history, FRED and IMF figures, SEC 13F holdings, fund ratings, market news. It gives data only, with no advice and no trading. Known problem: the Morningstar Actor returns only a fund's ratings at the moment; the skill says so and does not run it for fees, category, yield, assets or price.
+- New group Software: 7 skills and 9 Actors from software-market-research 1.0.0 (`36fdebd`), server `software-market-data`. App reviews, iPad App Store search, software alternatives, GitHub repositories, developer questions and tech news. User names are never shown.
+- New group Prospecting: 6 skills and 6 Actors from b2b-prospecting 1.0.0 (`f759e00`), server `prospecting-data`. LinkedIn pages from links the user supplies, Clutch agencies, agency review analysis, AI lead enrichment and an email domain check. For business use only: it never searches for people, screens candidates, guesses emails or sends messages.
+- New group Scholarly: 7 skills and 8 Actors from scholarly-research 1.0.0 (`6e2e9d9`), server `scholarly-data`. Papers, citation counts, literature overviews, open access books, NASA reports, gene and drug-target records.
+- The new groups follow the rules of the others: `untrusted` servers, skills triggered by FuelMyAgent and not by general requests, a yes before the first paid run, and no unattended runs.
+- After the update the new groups are on but not signed in, so they cannot run anything. Sign in with `hermes mcp login <server>` or switch them off with `hermes mcp disable <server>`.
+- The first six groups are unchanged, so existing sign-ins keep working.
+
 ## 1.1.0 (2026-12-29)
 
 Two new groups, so the package now has 43 skills and 132 Actors in six groups.
