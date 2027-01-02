@@ -17,7 +17,7 @@ Pick the Actor from the country and the need with the first matching row. "Actor
 | 9 | Germany | asking-price snapshot for a city | `immowelt-property-listings-scraper` | needs a search URL the user copies from immowelt.de; about 30 rows, no street or agent |
 | 10 | Australia | sale, rent or sold | `domain-scraper` | suburb, state and postcode; agent phone and email |
 | 11 | New Zealand | sale or rent | `realestate-au-nz-search` | region name or a realestate.co.nz search URL; no sold |
-| 12 | United Arab Emirates | sale or rent | `dubizzle-search-detail-brokers` with `fetchDetails: true` | about USD 0.036 per listing plus USD 0.017 per run; slow (browser) |
+| 12 | United Arab Emirates | sale or rent | `dubizzle-search-detail-brokers` with `fetchDetails: true` | about USD 0.012 per listing (USD 0.003 without details) plus USD 0.017 per run; slow (browser) |
 | 13 | Pakistan | sale, rent, plots | `zameen-com-scraper` | build the URL from the city ID table |
 
 Not covered for listings: Saudi Arabia, Qatar, Bahrain, Egypt (brokerage contacts only, through `agent-broker-leads`), Canada, France, the Netherlands, and the rest of Europe and Asia. Say so plainly and do not route those requests to another country's Actor.

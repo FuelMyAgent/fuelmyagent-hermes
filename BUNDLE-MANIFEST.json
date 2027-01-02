@@ -1,6 +1,6 @@
 {
   "name": "fuelmyagent",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "groups": [
     {
       "group": "property",
@@ -19,7 +19,7 @@
       "files": [
         {
           "path": "skills/agent-broker-leads/SKILL.md",
-          "sha256": "e4db87605045df381bca14ba1f647c653757749c1608b1190b0e953de2754e60",
+          "sha256": "c2a5a63dbea130d9202679c28d164b89e252b7e29e9388caa81e1b59b23ec131",
           "edited": true,
           "source_sha256": "55200f4f8f4213f59d5c95679aa5c17f153b93ef0b51d3ad3852e7da7334efba"
         },
@@ -49,17 +49,21 @@
         },
         {
           "path": "skills/property-search/SKILL.md",
-          "sha256": "1ee8d4eea69def2d480446d8e9bf6702bcabe389a769208ab9156ca552fe9b99",
+          "sha256": "053138f26ae3e36a510a551fad93edb6f95f2e6e2756fff7ccf325698c8913db",
           "edited": true,
           "source_sha256": "f2e57a9f6f9edcdda553af29e374c6ec7ee4c0b6b7775e53ddc9aa570d8b09ec"
         },
         {
           "path": "skills/property-search/references/listing-contracts.md",
-          "sha256": "39a3b2093a1c21715e6e09d3a26fc1570944874ea4a437e7d4f2af8e02906c25"
+          "sha256": "aa1fe40e5e92d25aeb69edbcb1ceff376781ba86cb2092a1d1cced64f0110c0a",
+          "edited": true,
+          "source_sha256": "39a3b2093a1c21715e6e09d3a26fc1570944874ea4a437e7d4f2af8e02906c25"
         },
         {
           "path": "skills/property-search/references/price-table.md",
-          "sha256": "91801d4cda9b67f0a591bac1a3a7dcc56cefb86588b53a6e9adfc8f074164300"
+          "sha256": "f96ea8634ea9304aa606d5f6d1418f18701ea991c6f3cca78ae1910c68394227",
+          "edited": true,
+          "source_sha256": "91801d4cda9b67f0a591bac1a3a7dcc56cefb86588b53a6e9adfc8f074164300"
         },
         {
           "path": "skills/property-search/references/property-schema.md",
@@ -67,11 +71,13 @@
         },
         {
           "path": "skills/property-search/references/source-routing.md",
-          "sha256": "51113fcace8c3582a72247bc53d8084b0e13206d82311dabde1c49e4f68200c4"
+          "sha256": "f09eb8b8537e46f474ce4ace11f38810f5db958c6f93a49303cfa9bbc98ddc3e",
+          "edited": true,
+          "source_sha256": "51113fcace8c3582a72247bc53d8084b0e13206d82311dabde1c49e4f68200c4"
         },
         {
           "path": "skills/real-estate-cost-estimate/SKILL.md",
-          "sha256": "9ca87f077ead7104568e930c5926ed25f31c046db7bea6f198cd6abc52ec00a8",
+          "sha256": "6f607d996abc188fdc15b38c54476e8499b3e809f4c825aa041a0ce42189c3ad",
           "edited": true,
           "source_sha256": "312bfe4db880e7484b5c839592fc0edf15b074ba9f2e7fcdaa259a456d11c0b1"
         },

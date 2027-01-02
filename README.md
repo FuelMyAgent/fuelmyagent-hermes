@@ -25,7 +25,7 @@ Property, business-check, job-market, travel, vehicle, resale, finance, software
 | **Prospecting** | `prospecting-data` | LinkedIn company pages and business profiles from links the user supplies, Clutch agency shortlists, agency review analysis, AI company data and fit scores for a lead list, disposable email domains | `agency-finder`, `agency-review-analysis`, `disposable-email-check`, `lead-enrichment`, `linkedin-lookup`, `prospecting-cost-estimate` | 6 | USD 0.01 to 0.08 per result, USD 0.10 per agency for review analysis plus USD 0.05 when a business email is found, plus up to USD 0.01 per run |
 | **Scholarly** | `scholarly-data` | Papers on OpenAlex, Semantic Scholar and Google Scholar, citation counts, literature overviews, open access books, NASA reports, gene and drug-target records | `citation-check`, `gene-target-research`, `literature-review`, `nasa-report-search`, `open-access-books`, `paper-search`, `scholarly-cost-estimate` | 8 | USD 0.002 to 0.009 per result, plus up to USD 0.0063 per run |
 
-Prices are Apify Store prices on the FREE tier, read between 2026-12-17 and 2026-12-28 and compared with the Store again on 2026-12-29. Only the start fees of AutoScout24 and Arizona ROC differed: both are now lower than listed here. The prices of the Finance, Software, Prospecting and Scholarly groups were read on 2026-12-31. Paid Apify plans pay the same or less. [Prices and data notices by group](#prices-and-data-notices-by-group) lists every source.
+Prices are Apify Store prices on the FREE tier, read between 2026-12-17 and 2026-12-28 and compared with the Store again on 2026-12-29. Only the start fees of AutoScout24 and Arizona ROC differed: both are now lower than listed here. The prices of the Finance, Software, Prospecting and Scholarly groups were read on 2026-12-31, and those of the Property group again on 2027-01-02. Paid Apify plans pay the same or less. [Prices and data notices by group](#prices-and-data-notices-by-group) lists every source.
 
 ## Install
 
@@ -130,6 +130,7 @@ Server `property-research`, 26 Actors. Sent to Apify: places, filters, addresses
 | OnTheMarket | USD 0.003 | USD 0.006 | 30 listings: about USD 0.10 |
 | Immowelt | USD 0.003 | USD 0.006 | 30 listings: about USD 0.10 |
 | Internet providers | USD 0.003 | USD 0.005 | 1 ZIP code: about USD 0.04 |
+| Dubizzle | USD 0.003, or USD 0.012 with full details | USD 0.017 | 20 detailed listings: about USD 0.26 |
 | HAR.com | USD 0.004 | USD 0.005 | 20 listings: about USD 0.09 |
 | Rightmove | USD 0.005 per listing, sold price or agent; USD 0.25 per market report | USD 0.006 | 20 for sale + 20 sold: about USD 0.21 |
 | Compass | USD 0.0052 | USD 0.006 | 20 listings: about USD 0.11 |
@@ -142,7 +143,6 @@ Server `property-research`, 26 Actors. Sent to Apify: places, filters, addresses
 | Building permits | USD 0.005 | USD 0.005 | 20 permits: about USD 0.11 |
 | GreatSchools | USD 0.012 | USD 0.006 | 10 schools: about USD 0.13 |
 | New Jersey tax list | USD 0.02 | USD 0.005 | 10 parcels: about USD 0.21 |
-| Dubizzle | USD 0.036 per detailed listing | USD 0.017 | 20 listings: about USD 0.74 |
 | County assessor records | USD 0.049 | USD 0.005 | 5 parcels: about USD 0.25 |
 | Trulia | USD 0.06 | USD 0.01 | 20 properties: about USD 1.21 |
 
@@ -430,7 +430,7 @@ Data notices:
 
 ## How this package is made
 
-The ten groups are also separate plugins for other AI apps. This package is built from their release commits for Hermes only. `BUNDLE-MANIFEST.json` lists each source commit and a SHA-256 for every skill file, and marks the files that were edited. The edits limit each skill's description to requests that name FuelMyAgent or a task it was already chosen for, replace slash commands, subagents, sign-in steps and scheduling advice that do not apply in Hermes, and add the approval section to each skill that can start a paid run.
+The ten groups are also separate plugins for other AI apps. This package is built from their release commits for Hermes only. `BUNDLE-MANIFEST.json` lists each source commit and a SHA-256 for every skill file, and marks the files that were edited. The edits limit each skill's description to requests that name FuelMyAgent or a task it was already chosen for, replace slash commands, subagents, sign-in steps and scheduling advice that do not apply in Hermes, and add the approval section to each skill that can start a paid run. They also correct prices that changed on Apify after those commits.
 
 Questions and problems: https://github.com/FuelMyAgent/fuelmyagent-hermes/issues
 

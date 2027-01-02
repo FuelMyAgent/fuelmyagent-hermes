@@ -1,6 +1,6 @@
 # Price table
 
-This is the only price list for the plugin. Every skill works out costs from this file. The prices are Apify Store pay-per-event prices on the FREE tier, read from each Actor's live listing on 2026-12-17. Paid Apify plans pay the same or less: up to about 20 percent less on the top tiers for most Actors, and up to 40 percent less for a few. All Actors belong to Apify user `muhammadafzal`.
+This is the only price list for the plugin. Every skill works out costs from this file. The prices are Apify Store pay-per-event prices on the FREE tier, read from each Actor's live listing on 2026-12-17 and again on 2027-01-02. Paid Apify plans pay the same or less: up to about 20 percent less on the top tiers for most Actors, and up to 40 percent less for a few. All Actors belong to Apify user `muhammadafzal`.
 
 A record is charged when it is written to the dataset. Every run also charges one start event per started GB of the Actor's default memory, and every Actor below uses one event at its default memory. A search that finds nothing charges only the start event. Several Actors say they skip duplicate or invalid records without charging, but not all document it, so estimate on the full count.
 
@@ -22,7 +22,7 @@ Always estimate as **runs × start fee + records × price per record**. A run re
 | `immowelt-property-listings-scraper` | Immowelt (Germany) | listing | USD 0.003001 | USD 0.006251 | `maxResults` (20) | 30 listings: about USD 0.10 |
 | `domain-scraper` | Domain.com.au (Australia) | listing | USD 0.002001 | USD 0.006251 | `maxListings` (20) | 20 listings: about USD 0.05 |
 | `realestate-au-nz-search` | realestate.co.nz (New Zealand) | listing | USD 0.005001 | USD 0.006251 | `maxResults` (25) | 20 listings: about USD 0.11 |
-| `dubizzle-search-detail-brokers` | Dubizzle (UAE) | listing: USD 0.036 with `fetchDetails: true`; USD 0.160026 for a plain search row or any broker row | see previous column | USD 0.017069 | `maxResults` (default **1**) | 20 detailed listings: about USD 0.74 (plain search rows would be about USD 3.22) |
+| `dubizzle-search-detail-brokers` | Dubizzle (UAE) | listing: USD 0.012 with `fetchDetails: true`; USD 0.003 for a plain search row or a broker row | see previous column | USD 0.017069 | `maxResults` (default **1**) | 20 detailed listings: about USD 0.26 (20 plain search rows: about USD 0.08) |
 | `zameen-com-scraper` | Zameen.com (Pakistan) | listing | USD 0.005 | USD 0.005 | `maxResults` (10) | 25 listings: about USD 0.13 |
 
 ## Sold prices, records and permits
@@ -62,7 +62,7 @@ Several Actors pick a default when a field is left out, and the default is bille
 
 - `compass-scraper` and `dubizzle-search-detail-brokers` default to **1** result: always send `maxResults`.
 - `rightmove-market-intelligence` defaults to all four data types, 25 records each, and the USD 0.25 market report: send `dataTypes`, `maxResultsPerType` and `includeMarketReport` every time.
-- `dubizzle-search-detail-brokers` charges USD 0.160026 for a plain search row: always send `fetchDetails: true` for listings.
+- `dubizzle-search-detail-brokers` charges USD 0.012 for a listing with `fetchDetails: true` and USD 0.003 without: leave the details out when price, type, bedrooms, bathrooms and size are enough.
 - `waqi-air-quality-scraper` fetches and bills Shanghai unless `locations` names a place, and while its publisher's WAQI token is unset it also ignores `coordinates` and bills Shanghai: send a city name in `locations`, never `coordinates`.
 - `us-census-bureau-scraper` returns every state (about 52 rows) unless `for` is sent.
 - `propertyfinder-brokers-emails` reads all five markets when `countries` is empty.

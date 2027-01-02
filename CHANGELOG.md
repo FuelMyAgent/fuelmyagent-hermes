@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.1 (2027-01-02)
+
+Dubizzle costs less on Apify since 2027-01-02. The servers, the Actors, the list of skills and the approval rules are unchanged, so existing sign-ins keep working.
+
+- Property: a Dubizzle listing with full details is USD 0.012 (before: USD 0.036) and a plain search row is USD 0.003 (before: USD 0.16). The start fee is still USD 0.017 per run, so 20 detailed listings cost about USD 0.26. The price table, the cost estimate and the skills use the new prices.
+- Plain rows were dearer than detailed ones, so the skill always asked for details. Now it may leave them out when the user only wants a price list or the cheapest way.
+
 ## 1.2.0 (2026-12-31)
 
 Four new groups, so the package now has 69 skills and 164 Actors in ten groups.
